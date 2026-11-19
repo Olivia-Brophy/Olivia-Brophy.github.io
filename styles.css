@@ -303,19 +303,22 @@ main:focus { outline: none; }
   /* Media on the left, text on the right */
   .project {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-areas: "media title" "media meta" "media fields";
-    grid-template-rows: auto auto 1fr;
-  align-content: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    /* Tech stack and Link sit under the media so the left column isn't left empty */
+    grid-template-areas: "media title" "media meta" "media fields" "facts fields";
+    grid-template-rows: auto auto auto 1fr;
+    align-content: start;
     column-gap: clamp(2rem, 1rem + 3vw, 4.5rem);
   }
   .project h3 { grid-area: title; }
   .project .meta { grid-area: meta; }
   .project .gallery { grid-area: media; align-self: start; margin-bottom: 0; }
   .project .fields { grid-area: fields; }
+  .project .project-facts { grid-area: facts; align-self: start; margin-top: var(--space-5); }
 }
 
 .fields { display: grid; gap: var(--space-5); margin: var(--space-4) 0 0; }
+.fields + .fields { margin-top: var(--space-5); }
 .fields dt {
   margin-bottom: var(--space-1);
   font-size: var(--fs-sm);

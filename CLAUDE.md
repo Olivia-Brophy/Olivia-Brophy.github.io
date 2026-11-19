@@ -25,7 +25,7 @@ Confident and playful without being cute. Uses the full width of the screen.
   - Dark mode via `prefers-color-scheme`: deep green-ink background, lighter green accent.
   - Check contrast ratios whenever a colour changes.
 - Shapes: generous radii (`--radius`, pill buttons), subtle borders, flat colour shapes. No gradients.
-- Layout: full-width container (`--page-max` 90rem, fluid `--gutter`), neutral sections split by a hairline aligned with the content, with a green `.band-accent` for Contact. Projects are wide cards with media always on the left from 960px (not sticky); fields in a single column. Single column on mobile.
+- Layout: full-width container (`--page-max` 90rem, fluid `--gutter`), neutral sections split by a hairline aligned with the content, with a green `.band-accent` for Contact. Projects are wide cards with media always on the left from 960px (not sticky), in two equal columns; Tech stack and Link sit in a second `dl.project-facts` under the media, the other fields in a single column on the right. Single column on mobile.
 - The photo sits on a soft coral offset disc (`--pop-coral-soft`) that glides slowly on hover (`--duration-soft`, `--ease-soft`).
 - Motion: hover lifts, hero entrance, fade-in on scroll (IntersectionObserver in `script.js`, `.reveal`/`.is-visible`), progress bar. All motion sits inside `prefers-reduced-motion: no-preference`; scroll effects are `@supports`-guarded.
 - Header is sticky with a translucent blurred background; the menu highlights the section in view.

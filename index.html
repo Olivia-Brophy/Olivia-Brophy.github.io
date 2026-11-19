@@ -106,8 +106,10 @@
             <div class="field"><dt>My role</dt><dd>I designed, built and maintained the tool end to end: the decision-tree logic, the React interface, the build pipeline and the deployment. I ran user workshops and survey tests with employees, and iterated on the content with the communications manager.</dd></div>
             <div class="field"><dt>Technical decision</dt><dd>I designed the tool so people without development experience could maintain it. The decision tree is kept separate from the React code, and a GitLab CI/CD pipeline builds it into a single self-contained HTML file that is embedded in Umbraco. Updating the tree means editing the content, and the pipeline handles the rest: no hosting to manage and no changes to the CMS core.</dd></div>
             <div class="field"><dt>Result</dt><dd>In production since February 2026, used by offices across the agency. Builds and deployments are automated with GitLab CI/CD. I documented the setup and handed it over, and it is now maintained by communications staff without developer involvement.</dd></div>
-            <div class="field field-wide"><dt>Tech stack</dt><dd>React, Vite, Umbraco, GitLab CI/CD</dd></div>
-            <div class="field field-wide"><dt>Link</dt><dd>Code not public</dd></div>
+          </dl>
+          <dl class="fields project-facts">
+            <div class="field"><dt>Tech stack</dt><dd>React, Vite, Umbraco, GitLab CI/CD</dd></div>
+            <div class="field"><dt>Link</dt><dd>Code not public</dd></div>
           </dl>
         </article>
 
@@ -141,8 +143,10 @@
             <div class="field"><dt>My role</dt><dd>Working in a student team, I worked across the stack. I created wireframes and a LO-FI prototype. I built the header and navigation, set up the frontend test suite with Jest and React Testing Library, and added sorting of reception requests by date. I also took the app to production, creating the Azure deployment pipeline, connecting the deployed API to its database, seeding camp data at startup and moving API URLs into environment config.</dd></div>
             <div class="field"><dt>Technical decision</dt><dd>Every fetch call in the frontend pointed at a hardcoded localhost URL, which broke as soon as the app was deployed. I moved the API base URL into Vite environment files so the same code runs locally and in production, and added a navigation fallback to the Azure Static Web Apps config so refreshing a page no longer returned a 404.</dd></div>
             <div class="field"><dt>Result</dt><dd>Deployed on Azure, with the React frontend on Static Web Apps and the .NET API on App Service. Frontend and backend tests run automatically in GitHub Actions. It was very well received amongst stakeholders.</dd></div>
-            <div class="field field-wide"><dt>Tech stack</dt><dd>React, TypeScript, Vite, Tailwind CSS, Mapbox GL, ECharts, ASP.NET Core (.NET 8), Entity Framework Core, SQLite, Jest, Azure, GitHub Actions</dd></div>
-            <div class="field field-wide"><dt>Link</dt><dd>Code not public</dd></div>
+          </dl>
+          <dl class="fields project-facts">
+            <div class="field"><dt>Tech stack</dt><dd>React, TypeScript, Vite, Tailwind CSS, Mapbox GL, ECharts, ASP.NET Core (.NET 8), Entity Framework Core, SQLite, Jest, Azure, GitHub Actions</dd></div>
+            <div class="field"><dt>Link</dt><dd>Code not public</dd></div>
           </dl>
         </article>
 
@@ -175,8 +179,10 @@
             <div class="field"><dt>My role</dt><dd>In a group of five, I focused on the data layer and testing. I moved storage from CSV to SQLite and then to Entity Framework Core with a repository pattern, wrote integration tests, and set up end-to-end tests with Playwright. I also added GitHub login with OAuth, follow buttons per author, the final visual redesign and the Azure deployment workflow.</dd></div>
             <div class="field"><dt>Technical decision</dt><dd>I made the integration tests run against an in-memory SQLite database instead of the real database file. Every test starts from a clean, known state, the suite runs fast, and tests can’t corrupt shared data, so the whole suite runs in GitHub Actions on every push.</dd></div>
             <div class="field"><dt>Result</dt><dd>Deployed on Azure App Service with automated build, test and release workflows in GitHub Actions.</dd></div>
-            <div class="field field-wide"><dt>Tech stack</dt><dd>C#, ASP.NET Core Razor Pages, Entity Framework Core, SQLite, ASP.NET Identity with GitHub OAuth, xUnit, Playwright, Azure, GitHub Actions</dd></div>
-            <div class="field field-wide"><dt>Link</dt><dd><a href="https://github.com/ITU-BDSA2024-GROUP22/Chirp">github.com/ITU-BDSA2024-GROUP22/Chirp</a></dd></div>
+          </dl>
+          <dl class="fields project-facts">
+            <div class="field"><dt>Tech stack</dt><dd>C#, ASP.NET Core Razor Pages, Entity Framework Core, SQLite, ASP.NET Identity with GitHub OAuth, xUnit, Playwright, Azure, GitHub Actions</dd></div>
+            <div class="field"><dt>Link</dt><dd><a href="https://github.com/ITU-BDSA2024-GROUP22/Chirp">github.com/ITU-BDSA2024-GROUP22/Chirp</a></dd></div>
           </dl>
         </article>
 
@@ -211,8 +217,10 @@
             <div class="field"><dt>My role</dt><dd>Solo project in ITU’s Mobile App Development course. I designed and built the whole Android app: sign-in, reporting with photo and location, a live list and map of reports, and a profile screen. I also added two features beyond the requirements: tapping the map to set an incident’s location, which is turned into a street address automatically, and a map that switches to a dark style when the phone’s light sensor detects night driving.</dd></div>
             <div class="field"><dt>Technical decision</dt><dd>Reports are stored in Firebase’s real-time database, so a new report from one driver shows up on everyone else’s screen instantly, without refreshing. I kept all database code in separate classes behind the screens’ logic, so the interface doesn’t depend on Firebase and could be switched to another backend. Security rules ensure that users can only edit or delete their own reports.</dd></div>
             <div class="field"><dt>Result</dt><dd>A working app with real-time sync across users, photo upload, GPS location and a live map, built from weekly exercises to the final hand-in.</dd></div>
-            <div class="field field-wide"><dt>Tech stack</dt><dd>Kotlin, Android, Jetpack Compose, MVVM, Firebase (Authentication, Realtime Database, Storage), Google Maps, Fused Location Provider</dd></div>
-            <div class="field field-wide"><dt>Link</dt><dd><a href="https://github.com/Olivia-Brophy/traffic-report-app">github.com/Olivia-Brophy/traffic-report-app</a></dd></div>
+          </dl>
+          <dl class="fields project-facts">
+            <div class="field"><dt>Tech stack</dt><dd>Kotlin, Android, Jetpack Compose, MVVM, Firebase (Authentication, Realtime Database, Storage), Google Maps, Fused Location Provider</dd></div>
+            <div class="field"><dt>Link</dt><dd><a href="https://github.com/Olivia-Brophy/traffic-report-app">github.com/Olivia-Brophy/traffic-report-app</a></dd></div>
           </dl>
         </article>
 
@@ -247,8 +255,10 @@
             <div class="field"><dt>My role</dt><dd>In a group of five, I built the R-tree spatial index and supported nearest-neighbour search and route planning with Dijkstra’s algorithm. I handled OpenStreetMap relations such as lakes and coastlines and built the zoom levels and map layers, the scale bar, night mode and much of the toolbar.</dd></div>
             <div class="field"><dt>Technical decision</dt><dd>To keep panning smooth with the whole country loaded, I implemented an R-tree that groups map elements by their bounding boxes. Each redraw only asks for the elements inside the visible area, and the zoom level decides which layers are drawn, so small streets are skipped when you look at all of Denmark.</dd></div>
             <div class="field"><dt>Result</dt><dd>A working map of Denmark with address search and autocomplete, car and walking routes, night mode, and support for loading custom .osm files.</dd></div>
-            <div class="field field-wide"><dt>Tech stack</dt><dd>Java, JavaFX, Gradle, JUnit, OpenStreetMap</dd></div>
-            <div class="field field-wide"><dt>Link</dt><dd><a href="https://github.com/Olivia-Brophy/BFST2024Group10">github.com/Olivia-Brophy/BFST2024Group10</a></dd></div>
+          </dl>
+          <dl class="fields project-facts">
+            <div class="field"><dt>Tech stack</dt><dd>Java, JavaFX, Gradle, JUnit, OpenStreetMap</dd></div>
+            <div class="field"><dt>Link</dt><dd><a href="https://github.com/Olivia-Brophy/BFST2024Group10">github.com/Olivia-Brophy/BFST2024Group10</a></dd></div>
           </dl>
         </article>
 
@@ -281,8 +291,10 @@
             <div class="field"><dt>My role</dt><dd>Bachelor project at ITU with Lisa Claudi Hauge, supervised by Stella Grasshof. I built the testing setup in Python: it ran three movement-tracking models on video of eight knee exercises, filmed from five angles, measured the knee angle each model reported, and compared it with precise lab measurements of the same movements.</dd></div>
             <div class="field"><dt>Technical decision</dt><dd>Some camera angles make a knee angle hard to read, no matter how good the model is. So I also calculated how accurate a perfect model could be from each angle. That way, we could tell whether a poor result came from the model or from where the camera was placed.</dd></div>
             <div class="field"><dt>Result</dt><dd>No model was accurate enough in every situation, and some camera angles couldn’t reach the clinical target at all. The most accurate model was too slow to run live. The fast one, MediaPipe, came close to the accuracy of a physiotherapist measuring by hand, as long as the camera faced the patient at about 1 m height. In short: a phone placed in front of you, with the right model, could already give useful feedback on seated exercises.</dd></div>
-            <div class="field field-wide"><dt>Tech stack</dt><dd>Python, MediaPipe, MMPose, OpenPose, MotionBERT, NumPy, pandas, OpenCV</dd></div>
-            <div class="field field-wide"><dt>Link</dt><dd><a href="https://github.com/itu-bsc-pose-estimation/model-comparison-analysis">github.com/itu-bsc-pose-estimation/model-comparison-analysis</a></dd></div>
+          </dl>
+          <dl class="fields project-facts">
+            <div class="field"><dt>Tech stack</dt><dd>Python, MediaPipe, MMPose, OpenPose, MotionBERT, NumPy, pandas, OpenCV</dd></div>
+            <div class="field"><dt>Link</dt><dd><a href="https://github.com/itu-bsc-pose-estimation/model-comparison-analysis">github.com/itu-bsc-pose-estimation/model-comparison-analysis</a></dd></div>
           </dl>
         </article>
 
