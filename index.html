@@ -23,7 +23,7 @@
         <ul class="nav-list">
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#process">Process</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a class="nav-cta" href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -39,11 +39,12 @@
         <h1 id="intro-heading">Olivia Brophy</h1>
         <p class="role">Junior Full-Stack Developer, based in Copenhagen</p>
         <p class="education">BSc in Software Development, IT University of Copenhagen</p>
-        <p class="lead">I’m a developer who cares about the people on the other side of the screen. I like making things fast, accessible and easy to understand, and writing code the next person can pick up without a headache. I do my best work in teams that collaborate closely and still find time to laugh. As much a people person as a computer person.</p>
+        <p class="lead">I’m a developer who cares about the people on the other side of the screen. I like making things fast, accessible and easy to understand, and writing code the next person can pick up without a headache. I do my best work in teams that collaborate closely and still find the time to have a laugh. As much a people person as a computer person.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#projects">See my projects</a>
           <a class="btn btn-secondary" href="#contact">Get in touch</a>
         </div>
+        <p class="side-link"><a href="how-i-built-this.html">How I built this site with Claude Code</a></p>
       </div>
       <div class="profile">
         <img class="profile-photo" src="assets/media/olivia.webp" alt="Portrait of Olivia Brophy" width="480" height="480" fetchpriority="high">
@@ -302,26 +303,7 @@
       </div>
     </section>
 
-    <!-- 4. How this site was built -->
-    <section id="process" class="section" aria-labelledby="process-heading">
-      <div class="container">
-      <h2 id="process-heading">How this site was built</h2>
-      <p>I built this site with Claude Code, an AI coding assistant that works in the terminal. My workflow:</p>
-      <ol class="steps">
-        <li>I wrote a brief with the tech constraints, accessibility and performance requirements, and the design direction.</li>
-        <li>Claude Code proposed a plan – file structure, design tokens and page sections – which I reviewed and approved before any code was written.</li>
-        <li>It generated plain semantic HTML and CSS with no framework or build step, and checked the colour contrast ratios against WCAG AA.</li>
-        <li>I reviewed the output, edited it, wrote all the content, and tested it with Lighthouse and keyboard navigation.</li>
-      </ol>
-      <h3>What I changed and why</h3>
-      <p><strong>Design.</strong> The first version followed my brief closely, but in the browser it felt like a page you just scroll past. I pushed it wider and more modern, then cut what felt like too much: a scrolling skills bar, pill labels, section numbers, a logo mark and sticky images. Each round, I judged the real page, not the code.</p>
-      <p><strong>Code.</strong> I treated the generated code as a starting point, not a finished product. I reviewed the HTML structure and CSS, simplified anything that felt unnecessarily complicated, and made sure the implementation supported the design rather than dictating it. I wanted the site to remain lightweight, readable and easy to maintain, without introducing dependencies I didn’t need.</p>
-      <p><strong>Content.</strong> Claude drafted project texts from my repositories and commit history, which was a useful starting point, but I rewrote every one. I corrected what I had actually built, added features it couldn’t see, and cut a project where the draft couldn’t show my own contribution.</p>
-      <p><strong>Details.</strong> I let screenshots keep their natural proportions, removed labels that made the tech stacks feel busy, and adjusted spacing until the text was comfortable to read.</p>
-      </div>
-    </section>
-
-    <!-- 5. Contact -->
+    <!-- 4. Contact -->
     <section id="contact" class="section band-accent" aria-labelledby="contact-heading">
       <div class="container">
       <h2 id="contact-heading">Contact</h2>

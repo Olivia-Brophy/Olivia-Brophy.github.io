@@ -6,7 +6,7 @@ Personal portfolio for Olivia Brophy (junior full-stack developer), hosted on Gi
 - Plain semantic HTML and CSS. No framework, no build step.
 - Minimal JavaScript only if strictly needed (currently only `script.js`: screenshot carousel, active menu link, fade-in on scroll).
 - English content.
-- Files: `index.html` (single page), `styles.css` (tokens + all styles), `script.js` (carousel, menu highlight, fade-in), `assets/` (favicon, `media/`).
+- Files: `index.html` (home: intro, experience, projects, contact), `about.html` (personal about page), `how-i-built-this.html` (build write-up, reached via a quiet text link under the hero buttons, not the menu), `styles.css` (tokens + all styles), `script.js` (carousel, menu highlight, fade-in), `assets/` (favicon, `media/`).
 
 ## Quality
 - WCAG 2.2 AA: proper landmarks, logical heading order (one h1 → h2 per section → h3), skip link, visible `:focus-visible` states, AA contrast, meaningful alt text.

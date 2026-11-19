@@ -216,7 +216,8 @@ main:focus { outline: none; }
   transition: background-color var(--transition), color var(--transition);
 }
 .nav-list a:hover,
-.nav-list a.is-active { background: var(--surface-alt); color: var(--accent); }
+.nav-list a.is-active,
+.nav-list a[aria-current="page"] { background: var(--surface-alt); color: var(--accent); }
 .nav-list .nav-cta,
 .nav-list .nav-cta:hover { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 
@@ -244,6 +245,13 @@ main:focus { outline: none; }
 .education { font-weight: 600; }
 .lead { font-size: var(--fs-lg); max-width: 58ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+/* Quiet text link to the build write-up, under the hero buttons */
+.side-link { margin: var(--space-5) 0 0; font-size: var(--fs-sm); color: var(--text-muted); }
+.side-link a { color: inherit; }
+.side-link a:hover { color: var(--accent); }
+
+/* Subpages: smaller h1 than the home hero */
+.page-intro h1 { font-size: var(--fs-h2); }
 
 /* Photo with an offset coral disc behind it, shifts on hover */
 .profile {
@@ -443,7 +451,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
   border-radius: var(--radius-pill);
 }
 
-/* ========== Process ========== */
+/* ========== Build steps (how-i-built-this.html) ========== */
 .steps {
   counter-reset: step;
   display: grid;
@@ -472,7 +480,6 @@ body:has(.lightbox[open]) { overflow: hidden; }
   line-height: 1;
   color: var(--accent);
 }
-#process h3 { font-size: 1.5rem; }
 
 /* ========== Contact (accent band) ========== */
 .band-accent { background: var(--accent); color: var(--on-accent); }
@@ -547,11 +554,12 @@ div.ph {
 @media (prefers-reduced-motion: no-preference) {
   /* Hero entrance on load (h1 stays static so it paints immediately) */
   .hero h1::after { transform-origin: left; animation: grow var(--duration-enter) var(--ease-out) 200ms both; }
-  .eyebrow, .role, .education, .lead, .hero-actions, .profile { animation: rise var(--duration-enter) var(--ease-out) both; }
+  .eyebrow, .role, .education, .lead, .hero-actions, .side-link, .profile { animation: rise var(--duration-enter) var(--ease-out) both; }
   .role { animation-delay: 80ms; }
   .education { animation-delay: 140ms; }
   .lead { animation-delay: 200ms; }
   .hero-actions { animation-delay: 260ms; }
+  .side-link { animation-delay: 300ms; }
   .profile { animation-delay: 320ms; }
 
   /* Scroll-driven effects; browsers without support simply show everything */
