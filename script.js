@@ -73,7 +73,7 @@ if (!reduceMotion.matches && 'IntersectionObserver' in window) {
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
 
   document.querySelectorAll(
-    '.section h2, .section .container > p, .section h3, .stack > li, .project .gallery, .field, .steps li, .contact-list li'
+    '.section h2, .section .container > p, .section h3, .stack > li, .project .gallery, .field, .steps li, .contact-list li, .about-split > div, .about-columns p, .collage li'
   ).forEach((el) => {
     el.classList.add('reveal');
     revealObserver.observe(el);

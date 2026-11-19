@@ -312,21 +312,35 @@ main:focus { outline: none; }
   .project {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    /* Tech stack and Link sit under the media so the left column isn't left empty */
-    grid-template-areas: "media title" "media meta" "media fields" "facts fields";
+    grid-template-areas: "media title" "media meta" "media fields" "media facts";
     grid-template-rows: auto auto auto 1fr;
-    align-content: start;
     column-gap: clamp(2rem, 1rem + 3vw, 4.5rem);
   }
   .project h3 { grid-area: title; }
   .project .meta { grid-area: meta; }
-  .project .gallery { grid-area: media; align-self: start; margin-bottom: 0; }
   .project .fields { grid-area: fields; }
-  .project .project-facts { grid-area: facts; align-self: start; margin-top: var(--space-5); }
+  .project .project-facts { grid-area: facts; align-self: start; }
+  .project .gallery { grid-area: media; display: flex; flex-direction: column; margin-bottom: 0; padding-top: 0; }
 }
 
 .fields { display: grid; gap: var(--space-5); margin: var(--space-4) 0 0; }
-.fields + .fields { margin-top: var(--space-5); }
+/* Tech stack and Link, set off from the story fields by a hairline */
+.project-facts { margin-top: var(--space-6); padding-top: var(--space-5); border-top: var(--border-width) solid var(--border); }
+.tech-list { display: flex; flex-wrap: wrap; gap: var(--space-1) 0; margin: 0; padding: 0; list-style: none; font-weight: 600; }
+.tech-list li + li::before { /* decorative separator */
+  content: "/";
+  content: "/" / "";
+  margin-inline: var(--space-3);
+  color: var(--pop-coral);
+  font-weight: 700;
+}
+.project-link { display: inline-flex; gap: var(--space-2); font-size: var(--fs-lg); font-weight: 700; text-decoration-thickness: 2px; }
+.project-link::after {
+  content: "↗";
+  content: "↗" / "";
+  transition: translate var(--transition);
+}
+.project-link:hover::after { translate: 2px -2px; }
 .fields dt {
   margin-bottom: var(--space-1);
   font-size: var(--fs-sm);
@@ -339,7 +353,7 @@ main:focus { outline: none; }
 .fields a { font-weight: 600; }
 
 /* Screenshot stack: front image with two peeking behind, fans out on hover */
-.gallery { margin-bottom: var(--space-5); padding-top: var(--space-4); }
+.gallery { margin-bottom: var(--space-5); padding-top: var(--space-5); }
 .gallery-stack {
   position: relative;
   display: block;
@@ -347,6 +361,7 @@ main:focus { outline: none; }
   padding: 0;
   border: 0;
   background: none;
+  aspect-ratio: var(--ratio);
   cursor: zoom-in;
 }
 /* Phone mockups (transparent PNG frames): narrower, no box border */
@@ -365,14 +380,73 @@ main:focus { outline: none; }
   transition: transform var(--transition);
 }
 .gallery-stack img:nth-child(1) { z-index: 3; }
-.gallery-stack img:nth-child(2) { z-index: 2; transform: translateY(-3%) scale(0.97) rotate(-1.5deg); }
-.gallery-stack img:nth-child(3) { z-index: 1; transform: translateY(-6%) scale(0.94) rotate(1.5deg); }
+/* Fixed offsets so the peeking edges look the same on short and tall stacks */
+.gallery-stack img:nth-child(2) { z-index: 2; transform: translateY(-0.6rem) scale(0.97) rotate(-1.5deg); }
+.gallery-stack img:nth-child(3) { z-index: 1; transform: translateY(-1.2rem) scale(0.94) rotate(1.5deg); }
 .gallery-stack:hover img:nth-child(1),
-.gallery-stack:focus-visible img:nth-child(1) { transform: translateY(-1%); }
+.gallery-stack:focus-visible img:nth-child(1) { transform: translateY(-0.25rem); }
 .gallery-stack:hover img:nth-child(2),
-.gallery-stack:focus-visible img:nth-child(2) { transform: translate(-1.5%, -4%) scale(0.97) rotate(-3.5deg); }
+.gallery-stack:focus-visible img:nth-child(2) { transform: translate(-1.5%, -0.9rem) scale(0.97) rotate(-3.5deg); }
 .gallery-stack:hover img:nth-child(3),
-.gallery-stack:focus-visible img:nth-child(3) { transform: translate(1.5%, -7%) scale(0.94) rotate(3.5deg); }
+.gallery-stack:focus-visible img:nth-child(3) { transform: translate(1.5%, -1.7rem) scale(0.94) rotate(3.5deg); }
+/* Tells sighted visitors the stack opens; the button's aria-label covers screen readers */
+.gallery-cue {
+  position: absolute;
+  z-index: 4;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  display: inline-flex;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 var(--fs-sm) / 1.4 var(--font);
+  transition: transform var(--transition);
+}
+.gallery-cue::after { content: "→"; transition: translate var(--transition); }
+.gallery-stack:hover .gallery-cue,
+.gallery-stack:focus-visible .gallery-cue { transform: translateY(-2px); }
+.gallery-stack:hover .gallery-cue::after,
+.gallery-stack:focus-visible .gallery-cue::after { translate: 3px 0; }
+
+/* Wide project cards: the screenshots unstack into rows that fill the height of the text, cropped from the top */
+@media (min-width: 960px) {
+  .project .gallery-stack {
+    flex: 1;
+    display: grid;
+    grid-template-rows: minmax(0, 3fr) repeat(2, minmax(0, 2fr));
+    gap: var(--space-3);
+    min-height: 24rem;
+    aspect-ratio: auto;
+    contain: size; /* the text sets the card's height; the screenshots only fill it */
+  }
+  .project .gallery-stack img:nth-child(n) {
+    position: static;
+    transform: none;
+    border-radius: var(--radius-sm);
+    transition: transform var(--transition), border-color var(--transition);
+  }
+  .project .gallery-stack img:nth-child(n):hover { transform: translateY(-3px); border-color: var(--accent); }
+  /* Phone screenshots keep their shape, side by side on a tinted panel */
+  .project .gallery--device {
+    justify-content: center;
+    padding: var(--space-6);
+    background: var(--surface-alt);
+    border-radius: var(--radius);
+  }
+  .project .gallery--device .gallery-stack {
+    flex: none;
+    grid-template-rows: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    min-height: 0;
+    contain: none;
+    padding-bottom: var(--space-8);
+  }
+  .project .gallery--device .gallery-stack img:nth-child(n) { height: auto; aspect-ratio: var(--ratio); }
+  .project .gallery--device .gallery-stack img:nth-child(2) { translate: 0 calc(-1 * var(--space-5)); }
+}
 
 /* Lightbox carousel */
 body:has(.lightbox[open]) { overflow: hidden; }
@@ -481,6 +555,113 @@ body:has(.lightbox[open]) { overflow: hidden; }
   color: var(--accent);
 }
 
+/* ========== About page ========== */
+/* Portrait in an arch on a tilted coral block that swings over on hover */
+.about-portrait {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: clamp(13rem, 8rem + 16vw, 21rem);
+  --arch: var(--radius-pill) var(--radius-pill) var(--radius) var(--radius);
+}
+.about-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--arch);
+  background: var(--pop-coral-soft);
+  transform: translate(var(--space-4), var(--space-3)) rotate(4deg);
+  transition: transform var(--duration-soft) var(--ease-soft);
+}
+.about-portrait:hover::before { transform: translate(calc(-1 * var(--space-4)), var(--space-3)) rotate(-4deg); }
+.about-portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: var(--arch);
+}
+
+.about-split { display: grid; gap: var(--space-7) clamp(2rem, 1rem + 4vw, 6rem); align-items: start; }
+@media (min-width: 900px) { .about-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* Two overlapping, tilted photos that straighten on hover */
+.photo-pair {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  padding: var(--space-4) var(--space-4) var(--space-6);
+}
+.photo-pair img {
+  grid-row: 1;
+  width: 100%;
+  border-radius: var(--radius);
+  transition: rotate var(--duration-soft) var(--ease-soft);
+}
+.photo-pair img:first-child { grid-column: 1 / 7; rotate: -3deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-mint); }
+.photo-pair img:last-child { grid-column: 5 / 11; align-self: end; position: relative; rotate: 4deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-sun); }
+.photo-pair img:hover { rotate: 0deg; }
+
+.statement {
+  max-width: 22ch;
+  margin-bottom: var(--space-6);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.about-columns { display: grid; gap: 0 clamp(2rem, 1rem + 4vw, 6rem); }
+@media (min-width: 900px) { .about-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* Photo collage: tiles with flat pop-colour offsets, slightly tilted until hovered */
+.collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "swim trail" "pool trail" "hike hike" "team team";
+  gap: var(--space-5);
+  margin: var(--space-7) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .collage {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "swim hike hike trail" "pool team team trail";
+  }
+}
+.collage li {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: var(--pop-coral);
+  rotate: -1.5deg;
+  transition: rotate var(--duration-soft) var(--ease-soft);
+}
+.collage li:nth-child(even) { rotate: 1.5deg; background: var(--pop-mint); }
+.collage li:nth-child(3n) { background: var(--pop-sun); }
+.collage li:hover { rotate: 0deg; }
+.collage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+  translate: calc(-1 * var(--space-2)) calc(-1 * var(--space-2));
+  transition: translate var(--duration-soft) var(--ease-soft);
+}
+.collage li:hover img { translate: 0 0; }
+.collage-swim { grid-area: swim; }
+.collage-pool { grid-area: pool; }
+.collage-hike { grid-area: hike; }
+.collage-team { grid-area: team; }
+.collage-trail { grid-area: trail; }
+/* Square tiles set the row height; the tall and wide tiles fill the rows they span */
+.collage .collage-trail { aspect-ratio: auto; }
+.collage .collage-hike, .collage .collage-team { aspect-ratio: 3 / 2; }
+@media (min-width: 900px) { .collage .collage-hike, .collage .collage-team { aspect-ratio: auto; } }
+.collage-team img { object-position: 50% 70%; }
+
 /* ========== Contact (accent band) ========== */
 .band-accent { background: var(--accent); color: var(--on-accent); }
 .band-accent h2::before,
@@ -554,13 +735,13 @@ div.ph {
 @media (prefers-reduced-motion: no-preference) {
   /* Hero entrance on load (h1 stays static so it paints immediately) */
   .hero h1::after { transform-origin: left; animation: grow var(--duration-enter) var(--ease-out) 200ms both; }
-  .eyebrow, .role, .education, .lead, .hero-actions, .side-link, .profile { animation: rise var(--duration-enter) var(--ease-out) both; }
+  .eyebrow, .role, .education, .lead, .hero-actions, .side-link, .profile, .about-portrait { animation: rise var(--duration-enter) var(--ease-out) both; }
   .role { animation-delay: 80ms; }
   .education { animation-delay: 140ms; }
   .lead { animation-delay: 200ms; }
   .hero-actions { animation-delay: 260ms; }
   .side-link { animation-delay: 300ms; }
-  .profile { animation-delay: 320ms; }
+  .profile, .about-portrait { animation-delay: 320ms; }
 
   /* Scroll-driven effects; browsers without support simply show everything */
   /* Fade-in on scroll: script.js adds .reveal, then .is-visible once in view */

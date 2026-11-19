@@ -25,7 +25,7 @@ Confident and playful without being cute. Uses the full width of the screen.
   - Dark mode via `prefers-color-scheme`: deep green-ink background, lighter green accent.
   - Check contrast ratios whenever a colour changes.
 - Shapes: generous radii (`--radius`, pill buttons), subtle borders, flat colour shapes. No gradients.
-- Layout: full-width container (`--page-max` 90rem, fluid `--gutter`), neutral sections split by a hairline aligned with the content, with a green `.band-accent` for Contact. Projects are wide cards with media always on the left from 960px (not sticky), in two equal columns; Tech stack and Link sit in a second `dl.project-facts` under the media, the other fields in a single column on the right. Single column on mobile.
+- Layout: full-width container (`--page-max` 90rem, fluid `--gutter`), neutral sections split by a hairline aligned with the content, with a green `.band-accent` for Contact. Projects are wide cards with media always on the left from 960px (not sticky), in two equal columns; the media fills the left column at the height of the text, and all fields sit in a single column on the right. Tech stack and Link are a second `dl.project-facts` below a hairline: the stack as a `ul.tech-list` with coral slash separators (no chips), and GitHub links as `a.project-link` "View code on GitHub ↗". Single column on mobile.
 - The photo sits on a soft coral offset disc (`--pop-coral-soft`) that glides slowly on hover (`--duration-soft`, `--ease-soft`).
 - Motion: hover lifts, hero entrance, fade-in on scroll (IntersectionObserver in `script.js`, `.reveal`/`.is-visible`), progress bar. All motion sits inside `prefers-reduced-motion: no-preference`; scroll effects are `@supports`-guarded.
 - Header is sticky with a translucent blurred background; the menu highlights the section in view.
@@ -33,8 +33,9 @@ Confident and playful without being cute. Uses the full width of the screen.
 ## Content conventions
 - Unfilled text is written as plain `[bracketed]` text, no highlight (the yellow boxes were hard to read). Unfilled media uses `div.ph`, which renders a "TO FILL" box.
 - Project fields, in order: Problem, My role, Technical decision, Result, Tech stack, Media, Link.
+- About page: arch portrait on a tilted coral block, a tilted film photo pair beside "How I got here", a big statement line in "What I care about", and an "Outside of work" photo collage (tilted tiles on pop-colour offsets that straighten on hover). Photos are `assets/media/about-*.webp`, converted from the originals in `assets/media/about-me-photos/`.
 - Project order: Kanalvælger, Refugee Camp Management (Netlight + UNHCR), Chirp, X9 Traffic Reports, Interactive Map of Denmark, Markerless Pose Estimation.
-- Project media: a `.gallery` stack (best screenshot first; `*-sm.webp` 960px for the first three, full 1920px `*.webp` in the `<dialog>` carousel). Each stack keeps its front image's natural ratio via an inline `aspect-ratio`. No screenshot-count label. Source screenshots live in `../PROJECTS/<repo>/SCREENSHOTS`.
+- Project media: a `.gallery` stack (best screenshot first; `*-sm.webp` 960px for the first three, full 1920px `*.webp` in the `<dialog>` carousel). Each stack sets its front image's ratio as an inline `--ratio`: on mobile it's a fanned stack at that ratio; from 960px the three images unstack into rows that fill the column (cropped from the top), and phone screenshots sit side by side on a mint panel. A `.gallery-cue` "See all screenshots →" sits on every stack. No screenshot-count label. Source screenshots live in `../PROJECTS/<repo>/SCREENSHOTS`.
 
 ## Rules
 - Don't add features, sections or libraries that weren't asked for.
