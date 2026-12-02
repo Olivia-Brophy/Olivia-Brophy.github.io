@@ -6,7 +6,7 @@ Personal portfolio for Olivia Brophy (junior full-stack developer), hosted on Gi
 - Plain semantic HTML and CSS. No framework, no build step.
 - Minimal JavaScript only if strictly needed (currently only `script.js`: screenshot carousel, active menu link, fade-in on scroll).
 - English content.
-- Files: `index.html` (home: intro, experience, projects, contact), `about.html` (personal about page), `how-i-built-this.html` (build write-up, reached via a quiet text link under the hero buttons, not the menu), `styles.css` (tokens + all styles), `script.js` (carousel, menu highlight, fade-in), `assets/` (favicon, `media/`).
+- Files: `index.html` (home: intro, experience, projects, contact), `about.html` (personal about page), `how-i-built-this.html` (build write-up, reached via a quiet text link under the hero buttons, not the menu), `styles.css` (tokens + all styles), `script.js` (carousel, menu highlight, fade-in), `assets/` (icons: `favicon.png` cream and `favicon2.png` periwinkle are Olivia's originals; the pages link `favicon-square.png`, a padded square copy of the light one, and `apple-touch-icon.png`, 180px on cream; `logo.png` is the brackets-and-squiggle mark cut out of `favicon2.png`, shown alone top left in the header instead of the name (alt text "Olivia Brophy, home"), a little taller than the menu text (1.5rem); plus `media/`).
 
 ## Quality
 - WCAG 2.2 AA: proper landmarks, logical heading order (one h1 → h2 per section → h3), skip link, visible `:focus-visible` states, AA contrast, meaningful alt text.
@@ -22,7 +22,7 @@ Confident and playful without being cute. Uses the full width of the screen.
   - `--accent-bright` is the fresh mint Olivia likes (primary button fill, Contact band, outline button hover fill, and the underline on the nav Contact link, nav hover and "View code on GitHub"). It's too light for text on white, so those links and the outline button use ink text with the mint as underline or fill; `--on-accent-bright` is ink text on it. `--accent` is a darker green kept only where text must be green (field labels, regular text links, focus rings). Avoid earthy, muted greens.
   - `--pop-coral`, `--pop-sun`, `--pop-mint` are bright, almost neon decorative pops (progress bar, the coral line above each experience entry, photo offsets). Text on them uses `--on-pop`.
   - `--neon-green` is the big tech stack words, shown at 70% so they look soft and see-through. Olivia chose this knowing it drops them below the 3:1 large-text contrast minimum (the only deliberate exception on the site); don't make them fainter, and never use this green for body-size text. No box or panel around the tech stack. A navy/cream/pastel palette and a navy tech stack panel were tried and rejected.
-- No pill labels or chips around text (degree, tech stack, status): keep those as plain text. No logo mark, no section numbers, no boxes around the experience entries.
+- No pill labels or chips around text (degree, tech stack, status): keep those as plain text. No section numbers, no boxes around the experience entries.
   - Dark mode via `prefers-color-scheme`: deep green-ink background, lighter green accent.
   - Check contrast ratios whenever a colour changes.
 - Shapes: generous radii (`--radius`, pill buttons), subtle borders, flat colour shapes. No gradients.

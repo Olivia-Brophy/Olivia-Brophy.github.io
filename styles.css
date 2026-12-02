@@ -199,11 +199,16 @@ main:focus { outline: none; }
   padding-block: var(--space-3);
 }
 .site-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
   color: var(--text);
   font-weight: 700;
   font-size: 1.125rem;
   text-decoration: none;
 }
+/* Olivia's icon mark (brackets and squiggle) on its own, sized to the menu text; its alt text names the link */
+.site-logo { width: auto; height: 1.5rem; border-radius: 0; }
 .nav-list {
   display: flex;
   flex-wrap: wrap;
