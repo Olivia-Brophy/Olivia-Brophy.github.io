@@ -586,10 +586,11 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .about-split { display: grid; gap: var(--space-7) clamp(2rem, 1rem + 4vw, 6rem); align-items: start; }
 @media (min-width: 900px) { .about-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
-/* Two overlapping, tilted photos that straighten on hover */
+/* Two overlapping film photos with a third below, tilted until hovered */
 .photo-pair {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
+  row-gap: var(--space-7);
   padding: var(--space-4) var(--space-4) var(--space-6);
 }
 .photo-pair img {
@@ -598,8 +599,9 @@ body:has(.lightbox[open]) { overflow: hidden; }
   border-radius: var(--radius);
   transition: rotate var(--duration-soft) var(--ease-soft);
 }
-.photo-pair img:first-child { grid-column: 1 / 7; rotate: -3deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-mint); }
-.photo-pair img:last-child { grid-column: 5 / 11; align-self: end; position: relative; rotate: 4deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-sun); }
+.photo-pair img:nth-child(1) { grid-column: 1 / 7; rotate: -3deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-mint); }
+.photo-pair img:nth-child(2) { grid-column: 5 / 11; align-self: end; position: relative; rotate: 4deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-sun); }
+.photo-pair img:nth-child(3) { grid-row: 2; grid-column: 2 / 10; rotate: -1.5deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-coral); }
 .photo-pair img:hover { rotate: 0deg; }
 
 .statement {
@@ -610,24 +612,15 @@ body:has(.lightbox[open]) { overflow: hidden; }
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
-.about-columns { display: grid; gap: 0 clamp(2rem, 1rem + 4vw, 6rem); }
-@media (min-width: 900px) { .about-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-
-/* Photo collage: tiles with flat pop-colour offsets, slightly tilted until hovered */
+/* Photo collage beside the text: tiles with flat pop-colour offsets, slightly tilted until hovered */
 .collage {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-areas: "swim trail" "pool trail" "hike hike" "team team";
-  gap: var(--space-5);
-  margin: var(--space-7) 0 0;
-  padding: 0;
+  grid-template-areas: "swim pool" "team team" "hike trail";
+  gap: var(--space-6);
+  margin: 0;
+  padding: var(--space-3) var(--space-3) 0;
   list-style: none;
-}
-@media (min-width: 900px) {
-  .collage {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-areas: "swim hike hike trail" "pool team team trail";
-  }
 }
 .collage li {
   position: relative;
@@ -656,10 +649,11 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .collage-hike { grid-area: hike; }
 .collage-team { grid-area: team; }
 .collage-trail { grid-area: trail; }
-/* Square tiles set the row height; the tall and wide tiles fill the rows they span */
-.collage .collage-trail { aspect-ratio: auto; }
-.collage .collage-hike, .collage .collage-team { aspect-ratio: 3 / 2; }
-@media (min-width: 900px) { .collage .collage-hike, .collage .collage-team { aspect-ratio: auto; } }
+/* The pool tile sits a little lower for a scattered look; the tall trail tile sets the last row's height */
+.collage .collage-pool { margin-top: var(--space-7); }
+.collage .collage-team { aspect-ratio: 3 / 2; }
+.collage .collage-trail { aspect-ratio: 3 / 4; }
+.collage .collage-hike { aspect-ratio: auto; }
 .collage-team img { object-position: 50% 70%; }
 
 /* ========== Contact (accent band) ========== */
