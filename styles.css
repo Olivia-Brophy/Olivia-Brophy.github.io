@@ -215,10 +215,10 @@ main:focus { outline: none; }
   text-decoration: none;
   transition: color var(--transition);
 }
-/* No boxes: hover, the section in view and the current page turn green; the latter two also go bold so it isn't colour alone */
+/* No boxes: Contact is the only green link; the section in view and the current page go bold; links turn green on hover */
 .nav-list a:hover { color: var(--accent); }
 .nav-list a.is-active,
-.nav-list a[aria-current="page"],
+.nav-list a[aria-current="page"] { font-weight: 600; }
 .nav-list .nav-cta { color: var(--accent); font-weight: 600; }
 
 /* ========== Hero ========== */
