@@ -1,17 +1,20 @@
 /* ========== Design tokens ========== */
 :root {
   /* Colours – light (contrast noted vs --bg / --surface / --surface-alt) */
-  --bg: #FFFBF5;            /* warm white */
+  --bg: #FFFDF9;            /* near white */
   --surface: #FFFFFF;
   --surface-alt: #E6F5EE;   /* mint tint: hover and active backgrounds */
   --text: #17201C;          /* ink, 16.2 / 16.7 / 14.8 */
   --text-muted: #4E5A54;    /* 7.0 / 7.2 / 6.4 */
-  --accent: #0B7A50;        /* green – links, buttons, focus; 5.2 / 5.4 / 4.8 */
-  --on-accent: #FFFFFF;     /* text on --accent, 5.4 */
-  --pop-coral: #FF6B4A;     /* decorative pops; text on them uses --on-pop */
-  --pop-coral-soft: #FFB8A3; /* the photo's offset disc */
-  --pop-sun: #FFC83D;
-  --pop-mint: #21C49A;
+  --accent: #008653;        /* green – links, outline buttons, focus; 4.6 / 4.6 / 4.1 */
+  --on-accent: #FFFFFF;     /* text on --accent, 4.6 */
+  --accent-bright: #2EE59D; /* fresh green fill – primary button, Contact band */
+  --on-accent-bright: #17201C; /* ink on --accent-bright, 10.2 */
+  --pop-coral: #FF5233;     /* neon decorative pops; text on them uses --on-pop */
+  --pop-coral-soft: #FFA68F; /* the photo's offset disc */
+  --pop-sun: #FFD60A;
+  --pop-mint: #1FE6A0;
+  --neon-green: #00A653;    /* big tech stack words; 3.2 / 3.1 (large text only) */
   --on-pop: #17201C;        /* ≥ 5.9 on the pop colours, both modes */
   --border: #DCE9E2;
   --overlay: rgb(23 32 28 / 0.92); /* lightbox backdrop */
@@ -66,10 +69,13 @@
     --text-muted: #A9BBB2;    /* 9.1 / 8.2 / 7.4 */
     --accent: #4CD69E;        /* 9.9 / 9.0 / 8.1 */
     --on-accent: #0F1714;     /* 9.9 */
-    --pop-coral: #FF8466;
-    --pop-coral-soft: #9C4C3A;
-    --pop-sun: #FFD05C;
-    --pop-mint: #3FD8AE;
+    --accent-bright: #3DF0A6;
+    --on-accent-bright: #0F1714;
+    --pop-coral: #FF6A4D;
+    --pop-coral-soft: #A8452F;
+    --pop-sun: #FFDD3C;
+    --pop-mint: #3DFFA0;
+    --neon-green: #3DFFA0;    /* 12.6 / 13.9 */
     --border: #263A31;
     --overlay: rgb(8 13 11 / 0.94);
     --placeholder-bg: #3D3410;
@@ -155,9 +161,9 @@ main:focus { outline: none; }
   transition: transform var(--transition), background-color var(--transition), color var(--transition);
 }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--accent); color: var(--on-accent); }
-.btn-secondary { background: transparent; color: var(--accent); }
-.btn-secondary:hover { background: var(--surface-alt); }
+.btn-primary { background: var(--accent-bright); border-color: var(--accent-bright); color: var(--on-accent-bright); }
+.btn-secondary { background: transparent; border-color: var(--text); color: var(--text); }
+.btn-secondary:hover { background: var(--accent-bright); border-color: var(--accent-bright); color: var(--on-accent-bright); }
 
 /* ========== Skip link ========== */
 .skip-link {
@@ -212,14 +218,17 @@ main:focus { outline: none; }
   border-radius: var(--radius-pill);
   color: var(--text);
   font-weight: 500;
-  text-decoration: none;
-  transition: color var(--transition);
+  text-decoration: underline transparent;
+  text-decoration-thickness: 0.18em;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--transition);
 }
-/* No boxes: Contact is the only green link; the section in view and the current page go bold; links turn green on hover */
-.nav-list a:hover { color: var(--accent); }
+/* No boxes: Contact carries a bright green underline; the section in view and the current page go bold;
+   other links get the underline on hover */
+.nav-list a:hover { text-decoration-color: var(--accent-bright); }
 .nav-list a.is-active,
 .nav-list a[aria-current="page"] { font-weight: 600; }
-.nav-list .nav-cta { color: var(--accent); font-weight: 600; }
+.nav-list .nav-cta { font-weight: 600; text-decoration-color: var(--accent-bright); }
 
 /* ========== Hero ========== */
 .hero { padding-block: clamp(3rem, 1rem + 7vw, 7rem) var(--space-6); overflow-x: clip; }
@@ -307,34 +316,47 @@ main:focus { outline: none; }
 .project { overflow: visible; }
 .project:hover { border-color: var(--accent); }
 
+
+/* Mobile: title, meta, screenshots, story fields, then tech stack and link */
+.project { display: flex; flex-direction: column; }
+.project-side { display: contents; }
+.project .project-facts { order: 1; }
+
 @media (min-width: 960px) {
-  /* Media on the left, text on the right */
+  /* Screenshots with the tech stack and link below them on the left, the story on the right */
   .project {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "media title" "media meta" "media fields" "media facts";
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: "side title" "side meta" "side fields";
+    grid-template-rows: auto auto 1fr;
     column-gap: clamp(2rem, 1rem + 3vw, 4.5rem);
   }
   .project h3 { grid-area: title; }
   .project .meta { grid-area: meta; }
-  .project .fields { grid-area: fields; }
-  .project .project-facts { grid-area: facts; align-self: start; }
-  .project .gallery { grid-area: media; display: flex; flex-direction: column; margin-bottom: 0; padding-top: 0; }
+  .project .fields { grid-area: fields; align-content: start; } /* keep the story together when the left column is taller */
+  .project-side { grid-area: side; display: block; }
+  .project .gallery { margin-bottom: 0; }
 }
 
 .fields { display: grid; gap: var(--space-5); margin: var(--space-4) 0 0; }
-/* Tech stack and Link, set off from the story fields by a hairline */
-.project-facts { margin-top: var(--space-6); padding-top: var(--space-5); border-top: var(--border-width) solid var(--border); }
-.tech-list { display: flex; flex-wrap: wrap; gap: var(--space-1) 0; margin: 0; padding: 0; list-style: none; font-weight: 600; }
-.tech-list li + li::before { /* decorative separator */
-  content: "/";
-  content: "/" / "";
-  margin-inline: var(--space-3);
-  color: var(--pop-coral);
-  font-weight: 700;
+/* Tech stack and Link fill the space under the screenshots: big neon words and a big link, no box */
+.project-facts { margin-top: var(--space-7); gap: var(--space-6); }
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1.75rem, 1.1rem + 1.6vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--neon-green) 70%, transparent); /* softer, see-through green; Olivia chose this knowing it falls below 3:1 */
 }
-.project-link { display: inline-flex; gap: var(--space-2); font-size: var(--fs-lg); font-weight: 700; text-decoration-thickness: 2px; }
+.project-facts dd { font-size: var(--fs-lg); font-weight: 600; }
+.project-link { display: inline-flex; gap: var(--space-2); font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--text); text-decoration-color: var(--accent-bright); text-decoration-thickness: 0.14em; text-underline-offset: 0.2em; }
+.project-link:hover { text-decoration-thickness: 0.24em; }
 .project-link::after {
   content: "↗";
   content: "↗" / "";
@@ -381,72 +403,14 @@ main:focus { outline: none; }
 }
 .gallery-stack img:nth-child(1) { z-index: 3; }
 /* Fixed offsets so the peeking edges look the same on short and tall stacks */
-.gallery-stack img:nth-child(2) { z-index: 2; transform: translateY(-0.6rem) scale(0.97) rotate(-1.5deg); }
-.gallery-stack img:nth-child(3) { z-index: 1; transform: translateY(-1.2rem) scale(0.94) rotate(1.5deg); }
+.gallery-stack img:nth-child(2) { z-index: 2; transform: translate(-1.5%, -0.8rem) scale(0.97) rotate(-3deg); }
+.gallery-stack img:nth-child(3) { z-index: 1; transform: translate(1.5%, -1.4rem) scale(0.94) rotate(2.5deg); }
 .gallery-stack:hover img:nth-child(1),
 .gallery-stack:focus-visible img:nth-child(1) { transform: translateY(-0.25rem); }
 .gallery-stack:hover img:nth-child(2),
-.gallery-stack:focus-visible img:nth-child(2) { transform: translate(-1.5%, -0.9rem) scale(0.97) rotate(-3.5deg); }
+.gallery-stack:focus-visible img:nth-child(2) { transform: translate(-3%, -1.1rem) scale(0.97) rotate(-5deg); }
 .gallery-stack:hover img:nth-child(3),
-.gallery-stack:focus-visible img:nth-child(3) { transform: translate(1.5%, -1.7rem) scale(0.94) rotate(3.5deg); }
-/* Tells sighted visitors the stack opens; the button's aria-label covers screen readers */
-.gallery-cue {
-  position: absolute;
-  z-index: 4;
-  left: var(--space-4);
-  bottom: var(--space-4);
-  display: inline-flex;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--on-accent);
-  font: 600 var(--fs-sm) / 1.4 var(--font);
-  transition: transform var(--transition);
-}
-.gallery-cue::after { content: "→"; transition: translate var(--transition); }
-.gallery-stack:hover .gallery-cue,
-.gallery-stack:focus-visible .gallery-cue { transform: translateY(-2px); }
-.gallery-stack:hover .gallery-cue::after,
-.gallery-stack:focus-visible .gallery-cue::after { translate: 3px 0; }
-
-/* Wide project cards: the screenshots unstack into rows that fill the height of the text, cropped from the top */
-@media (min-width: 960px) {
-  .project .gallery-stack {
-    flex: 1;
-    display: grid;
-    grid-template-rows: minmax(0, 3fr) repeat(2, minmax(0, 2fr));
-    gap: var(--space-3);
-    min-height: 24rem;
-    aspect-ratio: auto;
-    contain: size; /* the text sets the card's height; the screenshots only fill it */
-  }
-  .project .gallery-stack img:nth-child(n) {
-    position: static;
-    transform: none;
-    border-radius: var(--radius-sm);
-    transition: transform var(--transition), border-color var(--transition);
-  }
-  .project .gallery-stack img:nth-child(n):hover { transform: translateY(-3px); border-color: var(--accent); }
-  /* Phone screenshots keep their shape, side by side on a tinted panel */
-  .project .gallery--device {
-    justify-content: center;
-    padding: var(--space-6);
-    background: var(--surface-alt);
-    border-radius: var(--radius);
-  }
-  .project .gallery--device .gallery-stack {
-    flex: none;
-    grid-template-rows: none;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: 100%;
-    min-height: 0;
-    contain: none;
-    padding-bottom: var(--space-8);
-  }
-  .project .gallery--device .gallery-stack img:nth-child(n) { height: auto; aspect-ratio: var(--ratio); }
-  .project .gallery--device .gallery-stack img:nth-child(2) { translate: 0 calc(-1 * var(--space-5)); }
-}
+.gallery-stack:focus-visible img:nth-child(3) { transform: translate(3%, -1.9rem) scale(0.94) rotate(4.5deg); }
 
 /* Lightbox carousel */
 body:has(.lightbox[open]) { overflow: hidden; }
@@ -599,7 +563,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .photo-pair img {
   position: absolute;
   border-radius: var(--radius);
-  transition: rotate var(--duration-soft) var(--ease-soft);
+  transition: rotate var(--duration-soft) var(--ease-soft), opacity var(--duration-enter) var(--ease-out);
 }
 .photo-pair img:nth-child(1) { left: 2%; top: 0; width: 42%; rotate: -4deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-mint); }
 .photo-pair img:nth-child(2) { left: 40%; top: 18%; width: 52%; rotate: 4deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-sun); }
@@ -634,11 +598,12 @@ body:has(.lightbox[open]) { overflow: hidden; }
   border-radius: var(--radius);
   background: var(--pop-coral);
   rotate: -3deg;
-  transition: rotate var(--duration-soft) var(--ease-soft);
+  transition: rotate var(--duration-soft) var(--ease-soft), opacity var(--duration-enter) var(--ease-out);
 }
 .collage li:nth-child(even) { rotate: 3deg; background: var(--pop-mint); }
 .collage li:nth-child(3n) { background: var(--pop-sun); }
 .collage li:hover { rotate: 0deg; z-index: 2; }
+.collage li.collage-team:hover { z-index: -1; } /* the group photo stays tucked behind, even on hover */
 .collage img {
   position: absolute;
   inset: 0;
@@ -656,15 +621,18 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .collage-hike  { left: 0;   top: 72%; width: 42%; aspect-ratio: 4 / 3; }
 .collage-trail { left: 68%; top: 64%; width: 30%; aspect-ratio: 3 / 4; }
 .collage-team img { object-position: 50% 70%; }
+/* script.js sets .is-loading until a photo is decoded, so its coloured offset doesn't show first */
+.photo-pair img.is-loading,
+.collage li.is-loading { opacity: 0; }
 
 /* A section that flows on from the one above without a hairline */
 .section + .section.section-flow > .container::before { display: none; }
 
 /* ========== Contact (accent band) ========== */
-.band-accent { background: var(--accent); color: var(--on-accent); }
+.band-accent { background: var(--accent-bright); color: var(--on-accent-bright); }
 .band-accent h2::before,
-.band-accent a { color: var(--on-accent); }
-.band-accent :focus-visible { outline-color: var(--on-accent); }
+.band-accent a { color: var(--on-accent-bright); }
+.band-accent :focus-visible { outline-color: var(--on-accent-bright); }
 .contact-list {
   display: grid;
   gap: var(--space-4);
@@ -674,11 +642,8 @@ body:has(.lightbox[open]) { overflow: hidden; }
 }
 @media (min-width: 800px) { .contact-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .contact-list li {
-  padding: var(--space-5);
   font-size: var(--fs-lg);
   font-weight: 600;
-  background: color-mix(in srgb, var(--on-accent) 12%, transparent);
-  border-radius: var(--radius);
   overflow-wrap: anywhere;
 }
 .contact-list a { text-underline-offset: 0.3em; }
@@ -749,6 +714,8 @@ div.ph {
     transition: opacity var(--duration-enter) var(--ease-out), translate var(--duration-enter) var(--ease-out);
   }
   .reveal.is-visible { opacity: 1; translate: 0 0; }
+  /* The big tech stack words and the link fade in more slowly */
+  .project-facts .reveal { transition-duration: 1600ms; }
 
   @supports (animation-timeline: scroll()) {
     /* Reading progress bar along the top edge */

@@ -81,27 +81,32 @@
         <article class="card project" aria-labelledby="p1-title">
           <h3 id="p1-title">Kanalvælger // Communication channel picker</h3>
           <p class="meta">Professional work for Digitaliseringsstyrelsen</p>
-          <div class="gallery">
-            <button type="button" class="gallery-stack" style="--ratio: 960 / 541" aria-label="View 4 screenshots of Kanalvælger" aria-haspopup="dialog" aria-controls="gallery-kanal">
-              <img src="assets/media/kanal-1-sm.webp" alt="" width="960" height="541" loading="lazy" decoding="async" data-index="0">
-              <img src="assets/media/kanal-2-sm.webp" alt="" width="960" height="541" loading="lazy" decoding="async" data-index="1">
-              <img src="assets/media/kanal-3-sm.webp" alt="" width="960" height="541" loading="lazy" decoding="async" data-index="2">
-              <span class="gallery-cue" aria-hidden="true">See all screenshots</span>
-            </button>
-            <dialog class="lightbox" id="gallery-kanal" aria-label="Kanalvælger screenshots">
-              <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" autofocus>✕</button>
-              <ul class="lightbox-track" role="list">
-                <li class="lightbox-slide"><img src="assets/media/kanal-1.webp" alt="Kanalvælger welcome screen in Danish, introducing the self-help tool for choosing communication channels, with a Start button and an illustrated hammer mascot." width="1920" height="1082" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/kanal-2.webp" alt="First question, “Who is the target group?”, with the options Internal and External and a progress bar at the top." width="1920" height="1082" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/kanal-3.webp" alt="Follow-up question narrowing down the internal target group, with “Relevant for a smaller group” selected." width="1920" height="1082" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/kanal-4.webp" alt="Result screen recommending channels for internal communication to a smaller group, with links to guidance and a Start over button." width="1920" height="1082" loading="lazy" decoding="async"></li>
-              </ul>
-              <div class="lightbox-controls">
-                <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">←</button>
-                <p class="lightbox-counter" aria-live="polite">1 / 4</p>
-                <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">→</button>
-              </div>
-            </dialog>
+          <div class="project-side">
+            <div class="gallery">
+              <button type="button" class="gallery-stack" style="--ratio: 960 / 541" aria-label="View 4 screenshots of Kanalvælger" aria-haspopup="dialog" aria-controls="gallery-kanal">
+                <img src="assets/media/kanal-1-sm.webp" alt="" width="960" height="541" loading="lazy" decoding="async" data-index="0">
+                <img src="assets/media/kanal-2-sm.webp" alt="" width="960" height="541" loading="lazy" decoding="async" data-index="1">
+                <img src="assets/media/kanal-3-sm.webp" alt="" width="960" height="541" loading="lazy" decoding="async" data-index="2">
+              </button>
+              <dialog class="lightbox" id="gallery-kanal" aria-label="Kanalvælger screenshots">
+                <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" autofocus>✕</button>
+                <ul class="lightbox-track" role="list">
+                  <li class="lightbox-slide"><img src="assets/media/kanal-1.webp" alt="Kanalvælger welcome screen in Danish, introducing the self-help tool for choosing communication channels, with a Start button and an illustrated hammer mascot." width="1920" height="1082" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/kanal-2.webp" alt="First question, “Who is the target group?”, with the options Internal and External and a progress bar at the top." width="1920" height="1082" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/kanal-3.webp" alt="Follow-up question narrowing down the internal target group, with “Relevant for a smaller group” selected." width="1920" height="1082" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/kanal-4.webp" alt="Result screen recommending channels for internal communication to a smaller group, with links to guidance and a Start over button." width="1920" height="1082" loading="lazy" decoding="async"></li>
+                </ul>
+                <div class="lightbox-controls">
+                  <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">←</button>
+                  <p class="lightbox-counter" aria-live="polite">1 / 4</p>
+                  <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">→</button>
+                </div>
+              </dialog>
+            </div>
+            <dl class="fields project-facts">
+              <div class="field"><dt>Tech stack</dt><dd><ul class="tech-list" role="list"><li>React</li><li>Vite</li><li>Umbraco</li><li>GitLab CI/CD</li></ul></dd></div>
+              <div class="field"><dt>Link</dt><dd>Code not public</dd></div>
+            </dl>
           </div>
           <dl class="fields">
             <div class="field"><dt>Problem</dt><dd>Digitaliseringsstyrelsen communicates through more than ten channels, and employees had no shared way of deciding which one fits a given message. With the entire population as the audience, the wrong channel means the message doesn’t reach the people it’s meant for.</dd></div>
@@ -109,37 +114,38 @@
             <div class="field"><dt>Technical decision</dt><dd>I designed the tool so people without development experience could maintain it. The decision tree is kept separate from the React code, and a GitLab CI/CD pipeline builds it into a single self-contained HTML file that is embedded in Umbraco. Updating the tree means editing the content, and the pipeline handles the rest: no hosting to manage and no changes to the CMS core.</dd></div>
             <div class="field"><dt>Result</dt><dd>In production since February 2026, used by offices across the agency. Builds and deployments are automated with GitLab CI/CD. I documented the setup and handed it over, and it is now maintained by communications staff without developer involvement.</dd></div>
           </dl>
-          <dl class="fields project-facts">
-            <div class="field"><dt>Tech stack</dt><dd><ul class="tech-list" role="list"><li>React</li><li>Vite</li><li>Umbraco</li><li>GitLab CI/CD</li></ul></dd></div>
-            <div class="field"><dt>Link</dt><dd>Code not public</dd></div>
-          </dl>
         </article>
 
         <article class="card project" aria-labelledby="p2-title">
           <h3 id="p2-title">Refugee Camp Management</h3>
           <p class="meta">University project in collaboration with Netlight and UNHCR</p>
-          <div class="gallery">
-            <button type="button" class="gallery-stack" style="--ratio: 960 / 545" aria-label="View 5 screenshots of Refugee Camp Management" aria-haspopup="dialog" aria-controls="gallery-unhcr">
-              <img src="assets/media/unhcr-1-sm.webp" alt="" width="960" height="545" loading="lazy" decoding="async" data-index="0">
-              <img src="assets/media/unhcr-2-sm.webp" alt="" width="960" height="545" loading="lazy" decoding="async" data-index="1">
-              <img src="assets/media/unhcr-3-sm.webp" alt="" width="960" height="545" loading="lazy" decoding="async" data-index="2">
-              <span class="gallery-cue" aria-hidden="true">See all screenshots</span>
-            </button>
-            <dialog class="lightbox" id="gallery-unhcr" aria-label="Refugee Camp Management screenshots">
-              <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" autofocus>✕</button>
-              <ul class="lightbox-track" role="list">
-                <li class="lightbox-slide"><img src="assets/media/unhcr-1.webp" alt="Reception Requests page listing check-in requests as cards, each with a group ID, group size and a status label such as Active, Hold or Erroneous, plus filter and sorting controls." width="1920" height="1090" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/unhcr-2.webp" alt="Map of the Azraq refugee camp with a location search field, filters for maintenance status and distribution, and markers for health posts and the market place." width="1920" height="1090" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/unhcr-3.webp" alt="Metrics page with a population pyramid of the camp’s residents by age group and gender." width="1920" height="1090" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/unhcr-4.webp" alt="Home screen with large tiles for Map, Create request, Reception, Metrics and Upload." width="1920" height="1090" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/unhcr-5.webp" alt="Zoomed-in camp map showing shelter blocks, roads and markers for child-friendly and women-friendly spaces." width="1920" height="1090" loading="lazy" decoding="async"></li>
-              </ul>
-              <div class="lightbox-controls">
-                <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">←</button>
-                <p class="lightbox-counter" aria-live="polite">1 / 5</p>
-                <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">→</button>
-              </div>
-            </dialog>
+          <div class="project-side">
+            <div class="gallery">
+              <button type="button" class="gallery-stack" style="--ratio: 960 / 545" aria-label="View 5 screenshots of Refugee Camp Management" aria-haspopup="dialog" aria-controls="gallery-unhcr">
+                <img src="assets/media/unhcr-1-sm.webp" alt="" width="960" height="545" loading="lazy" decoding="async" data-index="0">
+                <img src="assets/media/unhcr-2-sm.webp" alt="" width="960" height="545" loading="lazy" decoding="async" data-index="1">
+                <img src="assets/media/unhcr-3-sm.webp" alt="" width="960" height="545" loading="lazy" decoding="async" data-index="2">
+              </button>
+              <dialog class="lightbox" id="gallery-unhcr" aria-label="Refugee Camp Management screenshots">
+                <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" autofocus>✕</button>
+                <ul class="lightbox-track" role="list">
+                  <li class="lightbox-slide"><img src="assets/media/unhcr-1.webp" alt="Reception Requests page listing check-in requests as cards, each with a group ID, group size and a status label such as Active, Hold or Erroneous, plus filter and sorting controls." width="1920" height="1090" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/unhcr-2.webp" alt="Map of the Azraq refugee camp with a location search field, filters for maintenance status and distribution, and markers for health posts and the market place." width="1920" height="1090" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/unhcr-3.webp" alt="Metrics page with a population pyramid of the camp’s residents by age group and gender." width="1920" height="1090" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/unhcr-4.webp" alt="Home screen with large tiles for Map, Create request, Reception, Metrics and Upload." width="1920" height="1090" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/unhcr-5.webp" alt="Zoomed-in camp map showing shelter blocks, roads and markers for child-friendly and women-friendly spaces." width="1920" height="1090" loading="lazy" decoding="async"></li>
+                </ul>
+                <div class="lightbox-controls">
+                  <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">←</button>
+                  <p class="lightbox-counter" aria-live="polite">1 / 5</p>
+                  <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">→</button>
+                </div>
+              </dialog>
+            </div>
+            <dl class="fields project-facts">
+              <div class="field"><dt>Tech stack</dt><dd><ul class="tech-list" role="list"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Mapbox GL</li><li>ECharts</li><li>ASP.NET Core (.NET 8)</li><li>Entity Framework Core</li><li>SQLite</li><li>Jest</li><li>Azure</li><li>GitHub Actions</li></ul></dd></div>
+              <div class="field"><dt>Link</dt><dd>Code not public</dd></div>
+            </dl>
           </div>
           <dl class="fields">
             <div class="field"><dt>Problem</dt><dd>Camp staff needed one place to see the camp map, handle reception and maintenance requests and follow population statistics, instead of spreadsheets and printed out maps.</dd></div>
@@ -147,36 +153,37 @@
             <div class="field"><dt>Technical decision</dt><dd>Every fetch call in the frontend pointed at a hardcoded localhost URL, which broke as soon as the app was deployed. I moved the API base URL into Vite environment files so the same code runs locally and in production, and added a navigation fallback to the Azure Static Web Apps config so refreshing a page no longer returned a 404.</dd></div>
             <div class="field"><dt>Result</dt><dd>Deployed on Azure, with the React frontend on Static Web Apps and the .NET API on App Service. Frontend and backend tests run automatically in GitHub Actions. It was very well received amongst stakeholders.</dd></div>
           </dl>
-          <dl class="fields project-facts">
-            <div class="field"><dt>Tech stack</dt><dd><ul class="tech-list" role="list"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Mapbox GL</li><li>ECharts</li><li>ASP.NET Core (.NET 8)</li><li>Entity Framework Core</li><li>SQLite</li><li>Jest</li><li>Azure</li><li>GitHub Actions</li></ul></dd></div>
-            <div class="field"><dt>Link</dt><dd>Code not public</dd></div>
-          </dl>
         </article>
 
         <article class="card project" aria-labelledby="p3-title">
           <h3 id="p3-title">Chirp</h3>
           <p class="meta">University project</p>
-          <div class="gallery">
-            <button type="button" class="gallery-stack" style="--ratio: 960 / 545" aria-label="View 4 screenshots of Chirp" aria-haspopup="dialog" aria-controls="gallery-chirp">
-              <img src="assets/media/chirp-1-sm.webp" alt="" width="960" height="545" loading="lazy" decoding="async" data-index="0">
-              <img src="assets/media/chirp-2-sm.webp" alt="" width="960" height="545" loading="lazy" decoding="async" data-index="1">
-              <img src="assets/media/chirp-3-sm.webp" alt="" width="960" height="545" loading="lazy" decoding="async" data-index="2">
-              <span class="gallery-cue" aria-hidden="true">See all screenshots</span>
-            </button>
-            <dialog class="lightbox" id="gallery-chirp" aria-label="Chirp screenshots">
-              <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" autofocus>✕</button>
-              <ul class="lightbox-track" role="list">
-                <li class="lightbox-slide"><img src="assets/media/chirp-1.webp" alt="Chirp: a logged-in user’s own timeline with a status message, a form for writing a new cheep and a list of their cheeps." width="1920" height="1090" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/chirp-2.webp" alt="Chirp public timeline when logged in, with the cheep form and Follow buttons next to other users’ cheeps." width="1920" height="1090" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/chirp-3.webp" alt="Chirp public timeline when logged out, listing cheeps from different users." width="1920" height="1090" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/chirp-4.webp" alt="Chirp registration page with fields for name, email and password, and an option to register with GitHub." width="1920" height="1090" loading="lazy" decoding="async"></li>
-              </ul>
-              <div class="lightbox-controls">
-                <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">←</button>
-                <p class="lightbox-counter" aria-live="polite">1 / 4</p>
-                <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">→</button>
-              </div>
-            </dialog>
+          <div class="project-side">
+            <div class="gallery">
+              <button type="button" class="gallery-stack" style="--ratio: 960 / 545" aria-label="View 4 screenshots of Chirp" aria-haspopup="dialog" aria-controls="gallery-chirp">
+                <img src="assets/media/chirp-1-sm.webp" alt="" width="960" height="545" loading="lazy" decoding="async" data-index="0">
+                <img src="assets/media/chirp-2-sm.webp" alt="" width="960" height="545" loading="lazy" decoding="async" data-index="1">
+                <img src="assets/media/chirp-3-sm.webp" alt="" width="960" height="545" loading="lazy" decoding="async" data-index="2">
+              </button>
+              <dialog class="lightbox" id="gallery-chirp" aria-label="Chirp screenshots">
+                <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" autofocus>✕</button>
+                <ul class="lightbox-track" role="list">
+                  <li class="lightbox-slide"><img src="assets/media/chirp-1.webp" alt="Chirp: a logged-in user’s own timeline with a status message, a form for writing a new cheep and a list of their cheeps." width="1920" height="1090" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/chirp-2.webp" alt="Chirp public timeline when logged in, with the cheep form and Follow buttons next to other users’ cheeps." width="1920" height="1090" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/chirp-3.webp" alt="Chirp public timeline when logged out, listing cheeps from different users." width="1920" height="1090" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/chirp-4.webp" alt="Chirp registration page with fields for name, email and password, and an option to register with GitHub." width="1920" height="1090" loading="lazy" decoding="async"></li>
+                </ul>
+                <div class="lightbox-controls">
+                  <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">←</button>
+                  <p class="lightbox-counter" aria-live="polite">1 / 4</p>
+                  <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">→</button>
+                </div>
+              </dialog>
+            </div>
+            <dl class="fields project-facts">
+              <div class="field"><dt>Tech stack</dt><dd><ul class="tech-list" role="list"><li>C#</li><li>ASP.NET Core Razor Pages</li><li>Entity Framework Core</li><li>SQLite</li><li>GitHub OAuth</li><li>xUnit</li><li>Playwright</li><li>Azure</li><li>GitHub Actions</li></ul></dd></div>
+              <div class="field"><dt>Link</dt><dd><a class="project-link" href="https://github.com/ITU-BDSA2024-GROUP22/Chirp">View code on GitHub</a></dd></div>
+            </dl>
           </div>
           <dl class="fields">
             <div class="field"><dt>Problem</dt><dd>The brief for the Analysis, Design and Software Architecture course: build “Chirp”, a small Twitter-like platform, and evolve it week by week from a command-line program into a deployed web application with accounts, following and a real database.</dd></div>
@@ -184,38 +191,39 @@
             <div class="field"><dt>Technical decision</dt><dd>I made the integration tests run against an in-memory SQLite database instead of the real database file. Every test starts from a clean, known state, the suite runs fast, and tests can’t corrupt shared data, so the whole suite runs in GitHub Actions on every push.</dd></div>
             <div class="field"><dt>Result</dt><dd>Deployed on Azure App Service with automated build, test and release workflows in GitHub Actions.</dd></div>
           </dl>
-          <dl class="fields project-facts">
-            <div class="field"><dt>Tech stack</dt><dd><ul class="tech-list" role="list"><li>C#</li><li>ASP.NET Core Razor Pages</li><li>Entity Framework Core</li><li>SQLite</li><li>ASP.NET Identity with GitHub OAuth</li><li>xUnit</li><li>Playwright</li><li>Azure</li><li>GitHub Actions</li></ul></dd></div>
-            <div class="field"><dt>Link</dt><dd><a class="project-link" href="https://github.com/ITU-BDSA2024-GROUP22/Chirp">View code on GitHub</a></dd></div>
-          </dl>
         </article>
 
         <article class="card project" aria-labelledby="p6-title">
           <h3 id="p6-title">X9 Traffic Reports</h3>
           <p class="meta">University project</p>
-          <div class="gallery gallery--device">
-            <button type="button" class="gallery-stack" style="--ratio: 488 / 901" aria-label="View 6 screenshots of X9 Traffic Reports" aria-haspopup="dialog" aria-controls="gallery-traffic">
-              <img alt="" src="assets/media/traffic-1.webp" width="488" height="901" loading="lazy" decoding="async" data-index="0">
-              <img alt="" src="assets/media/traffic-2.webp" width="488" height="901" loading="lazy" decoding="async" data-index="1">
-              <img alt="" src="assets/media/traffic-3.webp" width="488" height="901" loading="lazy" decoding="async" data-index="2">
-              <span class="gallery-cue" aria-hidden="true">See all screenshots</span>
-            </button>
-            <dialog class="lightbox" id="gallery-traffic" aria-label="X9 Traffic Reports screenshots">
-              <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" autofocus>✕</button>
-              <ul class="lightbox-track" role="list">
-                <li class="lightbox-slide"><img alt="X9 map of Copenhagen with red markers for traffic reports, one opened to show a speed camera warning with severity 1 of 5." src="assets/media/traffic-1.webp" width="488" height="901" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img alt="All Reports screen listing community traffic reports, such as a speed camera, an accident and heavy traffic, each with location, date and severity." src="assets/media/traffic-2.webp" width="488" height="901" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img alt="Report detail dialog for a heavy traffic report, with a photo, location, date, description and severity 4 of 5." src="assets/media/traffic-3.webp" width="488" height="901" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img alt="Map overview of Copenhagen with traffic report markers and the user’s current location." src="assets/media/traffic-4.webp" width="488" height="901" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img alt="My Reports screen listing the reports created by the signed-in user." src="assets/media/traffic-5.webp" width="488" height="901" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img alt="Profile screen with the user’s name, email and a Sign Out button." src="assets/media/traffic-6.webp" width="488" height="901" loading="lazy" decoding="async"></li>
-              </ul>
-              <div class="lightbox-controls">
-                <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">←</button>
-                <p class="lightbox-counter" aria-live="polite">1 / 6</p>
-                <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">→</button>
-              </div>
-            </dialog>
+          <div class="project-side">
+            <div class="gallery gallery--device">
+              <button type="button" class="gallery-stack" style="--ratio: 488 / 901" aria-label="View 6 screenshots of X9 Traffic Reports" aria-haspopup="dialog" aria-controls="gallery-traffic">
+                <img alt="" src="assets/media/traffic-1.webp" width="488" height="901" loading="lazy" decoding="async" data-index="0">
+                <img alt="" src="assets/media/traffic-2.webp" width="488" height="901" loading="lazy" decoding="async" data-index="1">
+                <img alt="" src="assets/media/traffic-3.webp" width="488" height="901" loading="lazy" decoding="async" data-index="2">
+              </button>
+              <dialog class="lightbox" id="gallery-traffic" aria-label="X9 Traffic Reports screenshots">
+                <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" autofocus>✕</button>
+                <ul class="lightbox-track" role="list">
+                  <li class="lightbox-slide"><img alt="X9 map of Copenhagen with red markers for traffic reports, one opened to show a speed camera warning with severity 1 of 5." src="assets/media/traffic-1.webp" width="488" height="901" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img alt="All Reports screen listing community traffic reports, such as a speed camera, an accident and heavy traffic, each with location, date and severity." src="assets/media/traffic-2.webp" width="488" height="901" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img alt="Report detail dialog for a heavy traffic report, with a photo, location, date, description and severity 4 of 5." src="assets/media/traffic-3.webp" width="488" height="901" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img alt="Map overview of Copenhagen with traffic report markers and the user’s current location." src="assets/media/traffic-4.webp" width="488" height="901" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img alt="My Reports screen listing the reports created by the signed-in user." src="assets/media/traffic-5.webp" width="488" height="901" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img alt="Profile screen with the user’s name, email and a Sign Out button." src="assets/media/traffic-6.webp" width="488" height="901" loading="lazy" decoding="async"></li>
+                </ul>
+                <div class="lightbox-controls">
+                  <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">←</button>
+                  <p class="lightbox-counter" aria-live="polite">1 / 6</p>
+                  <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">→</button>
+                </div>
+              </dialog>
+            </div>
+            <dl class="fields project-facts">
+              <div class="field"><dt>Tech stack</dt><dd><ul class="tech-list" role="list"><li>Kotlin</li><li>Android</li><li>Jetpack Compose</li><li>MVVM</li><li>Firebase (Authentication, Realtime Database, Storage)</li><li>Google Maps</li><li>Fused Location Provider</li></ul></dd></div>
+              <div class="field"><dt>Link</dt><dd><a class="project-link" href="https://github.com/Olivia-Brophy/traffic-report-app">View code on GitHub</a></dd></div>
+            </dl>
           </div>
           <dl class="fields">
             <div class="field"><dt>Problem</dt><dd>Drivers have no quick way to warn each other about traffic jams, accidents or speed cameras as they happen. X9 lets them report an incident with a location, a photo and a severity, and see everyone’s reports on a live map.</dd></div>
@@ -223,38 +231,39 @@
             <div class="field"><dt>Technical decision</dt><dd>Reports are stored in Firebase’s real-time database, so a new report from one driver shows up on everyone else’s screen instantly, without refreshing. I kept all database code in separate classes behind the screens’ logic, so the interface doesn’t depend on Firebase and could be switched to another backend. Security rules ensure that users can only edit or delete their own reports.</dd></div>
             <div class="field"><dt>Result</dt><dd>A working app with real-time sync across users, photo upload, GPS location and a live map, built from weekly exercises to the final hand-in.</dd></div>
           </dl>
-          <dl class="fields project-facts">
-            <div class="field"><dt>Tech stack</dt><dd><ul class="tech-list" role="list"><li>Kotlin</li><li>Android</li><li>Jetpack Compose</li><li>MVVM</li><li>Firebase (Authentication, Realtime Database, Storage)</li><li>Google Maps</li><li>Fused Location Provider</li></ul></dd></div>
-            <div class="field"><dt>Link</dt><dd><a class="project-link" href="https://github.com/Olivia-Brophy/traffic-report-app">View code on GitHub</a></dd></div>
-          </dl>
         </article>
 
         <article class="card project" aria-labelledby="p4-title">
           <h3 id="p4-title">Interactive Map of Denmark</h3>
           <p class="meta">University project</p>
-          <div class="gallery">
-            <button type="button" class="gallery-stack" style="--ratio: 960 / 656" aria-label="View 6 screenshots of Interactive Map of Denmark" aria-haspopup="dialog" aria-controls="gallery-map">
-              <img src="assets/media/map-1-sm.webp" alt="" width="960" height="656" loading="lazy" decoding="async" data-index="0">
-              <img src="assets/media/map-2-sm.webp" alt="" width="960" height="656" loading="lazy" decoding="async" data-index="1">
-              <img src="assets/media/map-3-sm.webp" alt="" width="960" height="656" loading="lazy" decoding="async" data-index="2">
-              <span class="gallery-cue" aria-hidden="true">See all screenshots</span>
-            </button>
-            <dialog class="lightbox" id="gallery-map" aria-label="Interactive Map of Denmark screenshots">
-              <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" autofocus>✕</button>
-              <ul class="lightbox-track" role="list">
-                <li class="lightbox-slide"><img src="assets/media/map-1.webp" alt="Route planned between two addresses in Copenhagen, drawn in blue on the map, with the address search panel on the left." width="1920" height="1312" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/map-2.webp" alt="The whole of Denmark drawn from OpenStreetMap data, with major roads in orange and a 100 km scale bar." width="1920" height="1312" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/map-3.webp" alt="Zoomed in on Copenhagen and Amager, showing roads, parks, water and the bridge towards Sweden." width="1920" height="1312" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/map-4.webp" alt="Dark mode with a route across Denmark from Kolding to Copenhagen drawn in pink." width="1920" height="1312" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/map-5.webp" alt="Address search with autocomplete suggestions for Købmagergade in different towns." width="1920" height="1312" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/map-6.webp" alt="Close zoom on a Copenhagen neighbourhood showing individual buildings, a canal and green areas at a 50 m scale." width="1920" height="1312" loading="lazy" decoding="async"></li>
-              </ul>
-              <div class="lightbox-controls">
-                <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">←</button>
-                <p class="lightbox-counter" aria-live="polite">1 / 6</p>
-                <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">→</button>
-              </div>
-            </dialog>
+          <div class="project-side">
+            <div class="gallery">
+              <button type="button" class="gallery-stack" style="--ratio: 960 / 656" aria-label="View 6 screenshots of Interactive Map of Denmark" aria-haspopup="dialog" aria-controls="gallery-map">
+                <img src="assets/media/map-1-sm.webp" alt="" width="960" height="656" loading="lazy" decoding="async" data-index="0">
+                <img src="assets/media/map-2-sm.webp" alt="" width="960" height="656" loading="lazy" decoding="async" data-index="1">
+                <img src="assets/media/map-3-sm.webp" alt="" width="960" height="656" loading="lazy" decoding="async" data-index="2">
+              </button>
+              <dialog class="lightbox" id="gallery-map" aria-label="Interactive Map of Denmark screenshots">
+                <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" autofocus>✕</button>
+                <ul class="lightbox-track" role="list">
+                  <li class="lightbox-slide"><img src="assets/media/map-1.webp" alt="Route planned between two addresses in Copenhagen, drawn in blue on the map, with the address search panel on the left." width="1920" height="1312" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/map-2.webp" alt="The whole of Denmark drawn from OpenStreetMap data, with major roads in orange and a 100 km scale bar." width="1920" height="1312" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/map-3.webp" alt="Zoomed in on Copenhagen and Amager, showing roads, parks, water and the bridge towards Sweden." width="1920" height="1312" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/map-4.webp" alt="Dark mode with a route across Denmark from Kolding to Copenhagen drawn in pink." width="1920" height="1312" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/map-5.webp" alt="Address search with autocomplete suggestions for Købmagergade in different towns." width="1920" height="1312" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/map-6.webp" alt="Close zoom on a Copenhagen neighbourhood showing individual buildings, a canal and green areas at a 50 m scale." width="1920" height="1312" loading="lazy" decoding="async"></li>
+                </ul>
+                <div class="lightbox-controls">
+                  <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">←</button>
+                  <p class="lightbox-counter" aria-live="polite">1 / 6</p>
+                  <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">→</button>
+                </div>
+              </dialog>
+            </div>
+            <dl class="fields project-facts">
+              <div class="field"><dt>Tech stack</dt><dd><ul class="tech-list" role="list"><li>Java</li><li>JavaFX</li><li>Gradle</li><li>JUnit</li><li>OpenStreetMap</li></ul></dd></div>
+              <div class="field"><dt>Link</dt><dd><a class="project-link" href="https://github.com/Olivia-Brophy/BFST2024Group10">View code on GitHub</a></dd></div>
+            </dl>
           </div>
           <dl class="fields">
             <div class="field"><dt>Problem</dt><dd>Our first-year project: turn raw OpenStreetMap data for the whole of Denmark into a desktop map that you can pan, zoom, search and plan routes on, fast enough to feel smooth.</dd></div>
@@ -262,46 +271,43 @@
             <div class="field"><dt>Technical decision</dt><dd>To keep panning smooth with the whole country loaded, I implemented an R-tree that groups map elements by their bounding boxes. Each redraw only asks for the elements inside the visible area, and the zoom level decides which layers are drawn, so small streets are skipped when you look at all of Denmark.</dd></div>
             <div class="field"><dt>Result</dt><dd>A working map of Denmark with address search and autocomplete, car and walking routes, night mode, and support for loading custom .osm files.</dd></div>
           </dl>
-          <dl class="fields project-facts">
-            <div class="field"><dt>Tech stack</dt><dd><ul class="tech-list" role="list"><li>Java</li><li>JavaFX</li><li>Gradle</li><li>JUnit</li><li>OpenStreetMap</li></ul></dd></div>
-            <div class="field"><dt>Link</dt><dd><a class="project-link" href="https://github.com/Olivia-Brophy/BFST2024Group10">View code on GitHub</a></dd></div>
-          </dl>
         </article>
 
         <article class="card project" aria-labelledby="p5-title">
           <h3 id="p5-title">Markerless Pose Estimation</h3>
           <p class="meta">University project</p>
-          <div class="gallery">
-            <button type="button" class="gallery-stack" style="--ratio: 960 / 601" aria-label="View 4 screenshots of Markerless Pose Estimation" aria-haspopup="dialog" aria-controls="gallery-pose">
-              <img src="assets/media/pose-1-sm.webp" alt="" width="960" height="601" loading="lazy" decoding="async" data-index="0">
-              <img src="assets/media/pose-2-sm.webp" alt="" width="960" height="601" loading="lazy" decoding="async" data-index="1">
-              <img src="assets/media/pose-3-sm.webp" alt="" width="960" height="601" loading="lazy" decoding="async" data-index="2">
-              <span class="gallery-cue" aria-hidden="true">See all screenshots</span>
-            </button>
-            <dialog class="lightbox" id="gallery-pose" aria-label="Markerless Pose Estimation screenshots">
-              <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" autofocus>✕</button>
-              <ul class="lightbox-track" role="list">
-                <li class="lightbox-slide"><img src="assets/media/pose-1.webp" alt="Video frame of a person sitting on a treatment bench extending one leg, with the estimated skeleton of joints and limbs drawn on top." width="1920" height="1201" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/pose-2.webp" alt="The same exercise filmed from another angle, with the estimated skeleton overlaid." width="1920" height="1201" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/pose-3.webp" alt="A person lying on a treatment bench during a rehabilitation exercise, with the estimated skeleton overlaid." width="1920" height="1201" loading="lazy" decoding="async"></li>
-                <li class="lightbox-slide"><img src="assets/media/pose-4.webp" alt="Title page of the report “Markerless Pose Estimation for Physical Rehabilitation: A Comparative Evaluation of MediaPipe, MMPose, and OpenPose” by Lisa Claudi Hauge and Olivia Brophy." width="1270" height="1662" loading="lazy" decoding="async"></li>
-              </ul>
-              <div class="lightbox-controls">
-                <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">←</button>
-                <p class="lightbox-counter" aria-live="polite">1 / 4</p>
-                <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">→</button>
-              </div>
-            </dialog>
+          <div class="project-side">
+            <div class="gallery">
+              <button type="button" class="gallery-stack" style="--ratio: 960 / 601" aria-label="View 4 screenshots of Markerless Pose Estimation" aria-haspopup="dialog" aria-controls="gallery-pose">
+                <img src="assets/media/pose-1-sm.webp" alt="" width="960" height="601" loading="lazy" decoding="async" data-index="0">
+                <img src="assets/media/pose-2-sm.webp" alt="" width="960" height="601" loading="lazy" decoding="async" data-index="1">
+                <img src="assets/media/pose-3-sm.webp" alt="" width="960" height="601" loading="lazy" decoding="async" data-index="2">
+              </button>
+              <dialog class="lightbox" id="gallery-pose" aria-label="Markerless Pose Estimation screenshots">
+                <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" autofocus>✕</button>
+                <ul class="lightbox-track" role="list">
+                  <li class="lightbox-slide"><img src="assets/media/pose-1.webp" alt="Video frame of a person sitting on a treatment bench extending one leg, with the estimated skeleton of joints and limbs drawn on top." width="1920" height="1201" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/pose-2.webp" alt="The same exercise filmed from another angle, with the estimated skeleton overlaid." width="1920" height="1201" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/pose-3.webp" alt="A person lying on a treatment bench during a rehabilitation exercise, with the estimated skeleton overlaid." width="1920" height="1201" loading="lazy" decoding="async"></li>
+                  <li class="lightbox-slide"><img src="assets/media/pose-4.webp" alt="Title page of the report “Markerless Pose Estimation for Physical Rehabilitation: A Comparative Evaluation of MediaPipe, MMPose, and OpenPose” by Lisa Claudi Hauge and Olivia Brophy." width="1270" height="1662" loading="lazy" decoding="async"></li>
+                </ul>
+                <div class="lightbox-controls">
+                  <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">←</button>
+                  <p class="lightbox-counter" aria-live="polite">1 / 4</p>
+                  <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">→</button>
+                </div>
+              </dialog>
+            </div>
+            <dl class="fields project-facts">
+              <div class="field"><dt>Tech stack</dt><dd><ul class="tech-list" role="list"><li>Python</li><li>MediaPipe</li><li>MMPose</li><li>OpenPose</li><li>MotionBERT</li><li>NumPy</li><li>pandas</li><li>OpenCV</li></ul></dd></div>
+              <div class="field"><dt>Link</dt><dd><a class="project-link" href="https://github.com/itu-bsc-pose-estimation/model-comparison-analysis">View code on GitHub</a></dd></div>
+            </dl>
           </div>
           <dl class="fields">
             <div class="field"><dt>Problem</dt><dd>People recovering from knee injuries do most of their exercises at home, with no one to tell them if they’re doing them right. AI models that track body movement from an ordinary camera could fill that gap, but nobody knew how accurate they are on rehabilitation exercises, many of which are done sitting or lying down.</dd></div>
             <div class="field"><dt>My role</dt><dd>Bachelor project at ITU with Lisa Claudi Hauge, supervised by Stella Grasshof. I built the testing setup in Python: it ran three movement-tracking models on video of eight knee exercises, filmed from five angles, measured the knee angle each model reported, and compared it with precise lab measurements of the same movements.</dd></div>
             <div class="field"><dt>Technical decision</dt><dd>Some camera angles make a knee angle hard to read, no matter how good the model is. So I also calculated how accurate a perfect model could be from each angle. That way, we could tell whether a poor result came from the model or from where the camera was placed.</dd></div>
             <div class="field"><dt>Result</dt><dd>No model was accurate enough in every situation, and some camera angles couldn’t reach the clinical target at all. The most accurate model was too slow to run live. The fast one, MediaPipe, came close to the accuracy of a physiotherapist measuring by hand, as long as the camera faced the patient at about 1 m height. In short: a phone placed in front of you, with the right model, could already give useful feedback on seated exercises.</dd></div>
-          </dl>
-          <dl class="fields project-facts">
-            <div class="field"><dt>Tech stack</dt><dd><ul class="tech-list" role="list"><li>Python</li><li>MediaPipe</li><li>MMPose</li><li>OpenPose</li><li>MotionBERT</li><li>NumPy</li><li>pandas</li><li>OpenCV</li></ul></dd></div>
-            <div class="field"><dt>Link</dt><dd><a class="project-link" href="https://github.com/itu-bsc-pose-estimation/model-comparison-analysis">View code on GitHub</a></dd></div>
           </dl>
         </article>
 

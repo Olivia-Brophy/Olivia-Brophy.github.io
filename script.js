@@ -79,3 +79,14 @@ if (!reduceMotion.matches && 'IntersectionObserver' in window) {
     revealObserver.observe(el);
   });
 }
+
+// Keep each About photo and its coloured offset hidden until the image is decoded,
+// so the offset never flashes on its own before the photo.
+document.querySelectorAll('.photo-pair img, .collage img').forEach((img) => {
+  if (img.complete && img.naturalWidth) return;
+  const el = img.closest('li') || img;
+  const show = () => el.classList.remove('is-loading');
+  el.classList.add('is-loading');
+  img.addEventListener('load', () => img.decode().catch(() => {}).then(show), { once: true });
+  img.addEventListener('error', show, { once: true });
+});
