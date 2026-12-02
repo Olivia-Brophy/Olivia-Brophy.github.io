@@ -213,13 +213,13 @@ main:focus { outline: none; }
   color: var(--text);
   font-weight: 500;
   text-decoration: none;
-  transition: background-color var(--transition), color var(--transition);
+  transition: color var(--transition);
 }
-.nav-list a:hover,
+/* No boxes: hover, the section in view and the current page turn green; the latter two also go bold so it isn't colour alone */
+.nav-list a:hover { color: var(--accent); }
 .nav-list a.is-active,
-.nav-list a[aria-current="page"] { background: var(--surface-alt); color: var(--accent); }
-.nav-list .nav-cta,
-.nav-list .nav-cta:hover { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.nav-list a[aria-current="page"],
+.nav-list .nav-cta { color: var(--accent); font-weight: 600; }
 
 /* ========== Hero ========== */
 .hero { padding-block: clamp(3rem, 1rem + 7vw, 7rem) var(--space-6); overflow-x: clip; }
@@ -586,13 +586,14 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .about-split { display: grid; gap: var(--space-7) clamp(2rem, 1rem + 4vw, 6rem); align-items: start; }
 @media (min-width: 900px) { .about-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
-/* Scrapbook of three overlapping photos in a fixed-shape frame, so it stays about as tall as the text.
+/* Scrapbook photos in a fixed-shape frame, so it stays about as tall as the text: the two film photos
+   overlap and the coding photo sits clear below them.
    Each photo is placed in % of the frame; hovering one straightens it and brings it to the front. */
 .photo-pair {
   position: relative;
   width: 100%;
   max-width: 34rem;
-  aspect-ratio: 10 / 9;
+  aspect-ratio: 1;
   margin-inline: auto;
 }
 .photo-pair img {
@@ -601,11 +602,9 @@ body:has(.lightbox[open]) { overflow: hidden; }
   transition: rotate var(--duration-soft) var(--ease-soft);
 }
 .photo-pair img:nth-child(1) { left: 2%; top: 0; width: 42%; rotate: -4deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-mint); }
-.photo-pair img:nth-child(2) { left: 40%; top: 22%; width: 52%; rotate: 4deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-sun); }
-.photo-pair img:nth-child(3) { left: 8%; top: 62%; width: 54%; rotate: -2deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-coral); }
+.photo-pair img:nth-child(2) { left: 40%; top: 18%; width: 52%; rotate: 4deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-sun); }
+.photo-pair img:nth-child(3) { left: 8%; top: 68%; width: 54%; rotate: -2deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-coral); }
 .photo-pair img:hover { rotate: 0deg; z-index: 1; }
-/* From 900px the photos sit to the left of the text */
-@media (min-width: 900px) { .about-split > .photo-pair { order: -1; } }
 
 .statement {
   max-width: 22ch;
