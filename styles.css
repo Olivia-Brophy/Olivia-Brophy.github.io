@@ -586,23 +586,24 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .about-split { display: grid; gap: var(--space-7) clamp(2rem, 1rem + 4vw, 6rem); align-items: start; }
 @media (min-width: 900px) { .about-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
-/* Two overlapping film photos with a third below, tilted until hovered */
+/* Scrapbook of three overlapping photos in a fixed-shape frame, so it stays about as tall as the text.
+   Each photo is placed in % of the frame; hovering one straightens it and brings it to the front. */
 .photo-pair {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  row-gap: var(--space-7);
-  padding: var(--space-4) var(--space-4) var(--space-6);
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  aspect-ratio: 10 / 9;
+  margin-inline: auto;
 }
 .photo-pair img {
-  grid-row: 1;
-  width: 100%;
+  position: absolute;
   border-radius: var(--radius);
   transition: rotate var(--duration-soft) var(--ease-soft);
 }
-.photo-pair img:nth-child(1) { grid-column: 1 / 7; rotate: -3deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-mint); }
-.photo-pair img:nth-child(2) { grid-column: 5 / 11; align-self: end; position: relative; rotate: 4deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-sun); }
-.photo-pair img:nth-child(3) { grid-row: 2; grid-column: 2 / 10; rotate: -1.5deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-coral); }
-.photo-pair img:hover { rotate: 0deg; }
+.photo-pair img:nth-child(1) { left: 2%; top: 0; width: 42%; rotate: -4deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-mint); }
+.photo-pair img:nth-child(2) { left: 40%; top: 22%; width: 52%; rotate: 4deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-sun); }
+.photo-pair img:nth-child(3) { left: 8%; top: 62%; width: 54%; rotate: -2deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-coral); }
+.photo-pair img:hover { rotate: 0deg; z-index: 1; }
 
 .statement {
   max-width: 22ch;
@@ -612,27 +613,30 @@ body:has(.lightbox[open]) { overflow: hidden; }
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
-/* Photo collage beside the text: tiles with flat pop-colour offsets, slightly tilted until hovered */
+/* Scrapbook collage beside the text: overlapping tiles with flat pop-colour offsets in a fixed-shape frame,
+   tilted until hovered. From 900px it reaches up past the heading. */
 .collage {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-areas: "swim pool" "team team" "hike trail";
-  gap: var(--space-6);
-  margin: 0;
-  padding: var(--space-3) var(--space-3) 0;
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  aspect-ratio: 1 / 1.05;
+  margin: 0 auto;
+  padding: 0;
   list-style: none;
 }
+@media (min-width: 900px) {
+  .collage { margin: calc(-1 * var(--space-8)) 0 0 auto; }
+}
 .collage li {
-  position: relative;
-  aspect-ratio: 1;
+  position: absolute;
   border-radius: var(--radius);
   background: var(--pop-coral);
-  rotate: -1.5deg;
+  rotate: -3deg;
   transition: rotate var(--duration-soft) var(--ease-soft);
 }
-.collage li:nth-child(even) { rotate: 1.5deg; background: var(--pop-mint); }
+.collage li:nth-child(even) { rotate: 3deg; background: var(--pop-mint); }
 .collage li:nth-child(3n) { background: var(--pop-sun); }
-.collage li:hover { rotate: 0deg; }
+.collage li:hover { rotate: 0deg; z-index: 2; }
 .collage img {
   position: absolute;
   inset: 0;
@@ -644,17 +648,15 @@ body:has(.lightbox[open]) { overflow: hidden; }
   transition: translate var(--duration-soft) var(--ease-soft);
 }
 .collage li:hover img { translate: 0 0; }
-.collage-swim { grid-area: swim; }
-.collage-pool { grid-area: pool; }
-.collage-hike { grid-area: hike; }
-.collage-team { grid-area: team; }
-.collage-trail { grid-area: trail; }
-/* The pool tile sits a little lower for a scattered look; the tall trail tile sets the last row's height */
-.collage .collage-pool { margin-top: var(--space-7); }
-.collage .collage-team { aspect-ratio: 3 / 2; }
-.collage .collage-trail { aspect-ratio: 3 / 4; }
-.collage .collage-hike { aspect-ratio: auto; }
+.collage-swim  { left: 6%;  top: 9%;  width: 36%; aspect-ratio: 3 / 4; }
+.collage-pool  { left: 54%; top: 0;   width: 36%; aspect-ratio: 3 / 4; }
+.collage-team  { left: 18%; top: 38%; width: 62%; aspect-ratio: 3 / 2; z-index: 1; }
+.collage-hike  { left: 0;   top: 70%; width: 46%; aspect-ratio: 4 / 3; }
+.collage-trail { left: 64%; top: 60%; width: 34%; aspect-ratio: 3 / 4; }
 .collage-team img { object-position: 50% 70%; }
+
+/* A section that flows on from the one above without a hairline */
+.section + .section.section-flow > .container::before { display: none; }
 
 /* ========== Contact (accent band) ========== */
 .band-accent { background: var(--accent); color: var(--on-accent); }
