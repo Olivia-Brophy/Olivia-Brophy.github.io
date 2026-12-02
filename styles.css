@@ -604,6 +604,8 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .photo-pair img:nth-child(2) { left: 40%; top: 22%; width: 52%; rotate: 4deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-sun); }
 .photo-pair img:nth-child(3) { left: 8%; top: 62%; width: 54%; rotate: -2deg; box-shadow: var(--space-3) var(--space-3) 0 var(--pop-coral); }
 .photo-pair img:hover { rotate: 0deg; z-index: 1; }
+/* From 900px the photos sit to the left of the text */
+@media (min-width: 900px) { .about-split > .photo-pair { order: -1; } }
 
 .statement {
   max-width: 22ch;
@@ -623,6 +625,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
   margin: 0 auto;
   padding: 0;
   list-style: none;
+  isolation: isolate;
 }
 @media (min-width: 900px) {
   .collage { margin: calc(-1 * var(--space-8)) 0 0 auto; }
@@ -648,11 +651,11 @@ body:has(.lightbox[open]) { overflow: hidden; }
   transition: translate var(--duration-soft) var(--ease-soft);
 }
 .collage li:hover img { translate: 0 0; }
-.collage-swim  { left: 6%;  top: 9%;  width: 36%; aspect-ratio: 3 / 4; }
-.collage-pool  { left: 54%; top: 0;   width: 36%; aspect-ratio: 3 / 4; }
-.collage-team  { left: 18%; top: 38%; width: 62%; aspect-ratio: 3 / 2; z-index: 1; }
-.collage-hike  { left: 0;   top: 70%; width: 46%; aspect-ratio: 4 / 3; }
-.collage-trail { left: 64%; top: 60%; width: 34%; aspect-ratio: 3 / 4; }
+.collage-swim  { left: 4%;  top: 6%;  width: 34%; aspect-ratio: 3 / 4; }
+.collage-pool  { left: 58%; top: 0;   width: 34%; aspect-ratio: 3 / 4; }
+.collage-team  { left: 6%;  top: 33%; width: 88%; aspect-ratio: 3 / 2; z-index: -1; } /* tucked behind the others */
+.collage-hike  { left: 0;   top: 72%; width: 42%; aspect-ratio: 4 / 3; }
+.collage-trail { left: 68%; top: 64%; width: 30%; aspect-ratio: 3 / 4; }
 .collage-team img { object-position: 50% 70%; }
 
 /* A section that flows on from the one above without a hairline */
